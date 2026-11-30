@@ -951,7 +951,7 @@
       <span>Click any text to change it. Use + and × to add or remove items.</span>
       <button id="addtheme" type="button" class="alt">+ Add a theme (sub-themes)</button>
       <button id="addlist" type="button" class="alt">+ Add a theme (quote list)</button>
-      <button id="rmtheme" type="button" class="alt">Remove this theme</button>
+      <button id="rmtheme" type="button" class="alt" hidden="">Remove this theme</button>
       <span class="sp"></span>
       <button id="sdraft" type="button" class="alt">Save draft</button>
       <button id="sfinal" type="button">Save final to share</button>
@@ -1001,7 +1001,7 @@
 
             <!-- Right: hero quote (change the words, or the line below it, in Edit mode) -->
             <figure class="hero-quote">
-              <blockquote data-e="text">INSERT QUOTE HERE</blockquote>
+              <blockquote data-e="text">...governance, I think that'll go a long way to help us</blockquote>
               <figcaption data-e="line">Focus group participant</figcaption>
             </figure>
 
@@ -1011,7 +1011,7 @@
 
 
       <!-- ============================= SLIDE 2: METHODS ============================= -->
-      <section class="slide" id="methods" data-nav="Methods" data-num="">
+      <section class="slide on" id="methods" data-nav="Methods" data-num="">
         <div class="wrap">
 
           <div class="head">
@@ -1105,22 +1105,22 @@
 
               <div class="find">
                 <span class="n"></span>
-                <h3 data-e="line">Getting belief from all levels is critical</h3>
-                <p data-e="text">Focus group participants emphasized that all levels of school believing in the project is critical, especially teachers.</p>
+                <h3 data-e="line">What the rules?</h3>
+                <p data-e="text">Focus group participants continually returned to a core question, "what are the rules when using AI"? They found in their day-to-day this lack of clarity had led to wasted efforts or time.</p>
                 <a href="#t1" data-go-id="t1">See theme 1 →</a>
               </div>
 
               <div class="find">
                 <span class="n"></span>
-                <h3 data-e="line">Strategies for Spread and Scale</h3>
-                <p data-e="text">Focus group participants provided strong examples of previous projects that had successfully spread and scale across contexts.</p>
+                <h3 data-e="line">What is OCDE's AI Governance?</h3>
+                <p data-e="text">Focus group participants felt strongly that conversations around AI Governance, including OCDE's AI philosophy are critical conversations to have before discussing professional learning and development.</p>
                 <a href="#t2" data-go-id="t2">See theme 2 →</a>
               </div>
 
               <div class="find">
                 <span class="n"></span>
-                <h3 data-e="line">Connecting with Orange County Educators</h3>
-                <p data-e="text">Participants emphasized that the best way to get educators excited about these projects was to have them experience the projects live.</p>
+                <h3 data-e="line">Professional Learning</h3>
+                <p data-e="text">Participants discussed the different types of AI professional learning they would like to engage in including more differentiated and content specific instruction.</p>
                 <a href="#t3" data-go-id="t3">See theme 3 →</a>
               </div>
 
@@ -1141,20 +1141,20 @@
         <div class="wrap">
 
           <div class="head">
-            <span class="brand" data-e="line">Advancing Innovation</span>
+            <span class="brand" data-e="line">Artificial Intelligence</span>
           </div>
 
-          <h2 class="title" data-nav-title=""><span data-e="line">Spread and Scale</span></h2>
+          <h2 class="title" data-nav-title=""><span data-e="line">AI Lack of Clarity</span></h2>
 
           <!-- The big idea for this theme, across the full width -->
-          <p class="statement callout"><span data-e="text">The spread and scale theme of the focus group asked focus group attendees to think about what are the conditions for success for a project to move beyond its original implementation context. </span></p>
+          <p class="statement callout"><span data-e="text">The lack of clarity theme of the focus group emerged early on in the focus group with participants explaining a lack of understanding of safe use of AI was something they would like clarified</span></p>
 
           <div class="grid tgrid">
 
             <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
             <div>
               <div class="cap" data-e="line">Sub-themes</div>
-              <div class="tabs" role="tablist"><div class="tab on" tabindex="0" role="tab" aria-selected="true">Identifying Gatekeepers</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Getting Belief from All Stakeholders</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Teachers Are Critical</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Other Recommendations</div></div>
+              <div class="tabs" role="tablist"><div class="tab" tabindex="0" role="tab" aria-selected="false">What Are the Rules?</div><div class="tab on" tabindex="0" role="tab" aria-selected="true">Disjointed AI Efforts</div></div>
               <div style="margin-top:10px">
                 <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
               </div>
@@ -1163,25 +1163,53 @@
             <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
             <div class="panels">
 
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">What Are the Rules?</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Participants explained that as they have used or tried to use AI in their day-to-day work, they have found themselves unclear on the best practices for safe use of AI. Participants explained this has led them to ask the question, "what are the rules around AI use?". Across participants in the focus group this seemed to be a universal experience. They explained that more direct explanation of best practices of safe AI use would be helpful to have.&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I think not knowing the parameters to how we can use it for our work, because I do think it could help alleviate some of the workload, but because I work primarily with a lot of student data and information, not knowing how much of it can go into an AI to help me relieve some of the workload that I have, so I think I can be more efficient, but at the moment can't because I'm teeter tottering around like wait what can I put or having to always extract the student information to maybe make it work.</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Like when I need to automate communication, that I need working with districts, right? I want to automate a process. I start down this pathway. I'm like, I know this can be automated. I know I can get this generated. You take the time to learn it. You know, you're going through your app. You're even asking it, right? Like, help me do this process. It's helping you write the code. You're excited. It's going to happen, and then it doesn't work. You're getting these errors. You're like, why am I getting these errors? So now you spend like three hours trying to figure this out, and then you realize we don't have permission to do that for a good reason.&nbsp;</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
               <div class="panel item on">
 
                 <div class="phead">
-                  <h4 class="ptitle" data-e="line">Identifying Gatekeepers</h4>
+                  <h4 class="ptitle" data-e="line">Disjointed AI Efforts</h4>
                   <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
                 </div>
 
-                <p class="pbody" data-e="text">Participants discussed how identifying gatekeepers in a system is a critical component when translating a program or intervention to another context. Importantly, participants discussed that gatekeepers exist at all levels such as a Superintendent, Director and even teachers that are defacto leaders for their content area or grade level. Identifying these people and getting their buy-in to a project before implementation is critical.</p>
+                <p class="pbody" data-e="text">Participants described that they know their individual team's opinion and use of AI, but do not feel they have an understanding outside of their team. As a result, participants described that they felt OCDE's approach to AI has felt, "disjointed". Participants explained that more opportunities to engage in AI related discussions and cross unit sharing could help to alleviate their perception of disjointedness.&nbsp;</p>
 
                 <div class="pq">
                   <div class="cap" data-e="line">In their words</div>
                   <div class="quotes list" data-list="">
                     <div class="quote item">
                       <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">I think you're right that [a gatekeeper] could be anyone, but you need people with power to be able to champion it</q>
+                      <q data-e="text">I think when it comes to like the OCDE side, there's it seems like there's less like structured support on that end. I think there are individuals in our unit, we've had a couple of staff members sharing like, oh, here's how we've used it to like automate certain tasks or things like that. But it does feel like there is a little bit of disjointedness</q>
                     </div>
                     <div class="quote item">
                       <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">I think there is something to be said about the key players and the people who come in that can bridge that gap, because to your point, you have risk management who's saying no, you can't do this, right? And you need your data points to then sell them on that. So if you don't have those key players that come in to help, then make this palatable for all of your people, you kind of won't end up anywhere. You get stonewalled at one place or another continuously.</q>
+                      <q data-e="text">I guess I would say it probably is disjointed because I, the extent of my knowledge of it is I know I have a ChatGPT account. I don't know what the organization is doing though. Strategically, broadly with that, I know it has helped me increase my efficiency because I use AI to help me use my other tools that are on my local machine better. So it helps me with data wrangling and stuff like that. So I never put the data in there, and I think that really helps me that I have these other tools I can use. The AI helps me use more efficiently on the local machine. But yeah, I haven't heard much about the specific rules or the ideas behind what OCDE is doing with AI.&nbsp;&nbsp;</q>
                     </div>
                   </div>
                   <div style="margin-top:12px">
@@ -1191,93 +1219,9 @@
 
               </div>
 
-              <div class="panel item">
+              
 
-                <div class="phead">
-                  <h4 class="ptitle" data-e="line">Getting Belief from All Stakeholders</h4>
-                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
-                </div>
-
-                <p class="pbody" data-e="text">In addition to identifying gatekeepers, focus group participants discussed the importance of having belief in the program or project from all stakeholder groups, but in particular the belief of teachers. Those in the focus group differentiated between the idea of buy-in and belief. They saw buy-in as a commoditiy that we could acquire, but belief as something that outlasts a funding initiative and goes deeper. Those in the focus described that ensuring staff have voice and agency when implementing programs is key to getting their belief.s</p>
-
-                <div class="pq">
-                  <div class="cap" data-e="line">In their words</div>
-                  <div class="quotes list" data-list="">
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">You have to make it something that the kids can be excited about and the teachers can be invested in, and if it's really difficult for them to adjust to something, if it's added to their day, if it's something extra that they have to do, I don't see them being invested in it, no matter how innovative it is, and if the kids, if if it doesn't stick on the kid level</q>
-                    </div>
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">So like I think [NAME]'s example was perfect because yeah you crushed it on the student involvement [piece] like anything in our world where you want that traction, [you need support] from staff students families</q>
-                    </div>
-                  </div>
-                  <div style="margin-top:12px">
-                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
-                  </div>
-                </div>
-
-              </div>
-
-              <div class="panel item">
-
-                <div class="phead">
-                  <h4 class="ptitle" data-e="line">Teachers Are Critical</h4>
-                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
-                </div>
-
-                <p class="pbody" data-e="text">While focus group participants discussed the importance of many stakeholder groups, they consistently kept coming back to the importance of teacher belief of a program for its success. Not only did participants identify teachers as the ones ultimately implementing a program, but they also identified teachers as the ones who help to drive much of school culture. Therefore, the implementation of a program and its successful transfer to another context lies heavily on the influence of teachers.</p>
-
-                <div class="pq">
-                  <div class="cap" data-e="line">In their words</div>
-                  <div class="quotes list" data-list="">
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">And I think like with both what [NAME] is saying is like it has to be easy and it has to be meaningful, and both the staff and the students have to be invested</q>
-                    </div>
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">But I mean, you know, this is just if if you don't have a teacher that's going to say that's a great idea and I'm going to do it, and and you might have just one. But that's really all it takes because if one teacher wants to do it, then that might light the spark.</q>
-                    </div>
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">I think it would die there if you don't have a passionate teacher that's going to want to champion it</q>
-                    </div>
-                  </div>
-                  <div style="margin-top:12px">
-                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
-                  </div>
-                </div>
-
-              </div>
-
-              <div class="panel item">
-
-                <div class="phead">
-                  <h4 class="ptitle" data-e="line">Other Recommendations</h4>
-                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
-                </div>
-
-                <p class="pbody" data-e="text">This sub-theme is comprised of other one off recommendations from focus group participants. One recommendation is to consider how success of spread and scale is defined, the other is to setup previous grantee mentors for future cohorts.</p>
-
-                <div class="pq">
-                  <div class="cap" data-e="line">In their words</div>
-                  <div class="quotes list" data-list="">
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">And I think it's important, lastly, to say, how are you defining success? So if you're saying success is every district in every you know 10 schools in a district are using it, you might not get to 10. But if you reshape your idea of success and say, what if five? What if seven teachers? Is that not innovative? Is that not you know? Because I feel like sometimes we just say it's got to be this big massive thing, and it'd be great if it was. But oftentimes, if you reach a few, that's still success, you know.</q>
-                    </div>
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">I'm hearing from you, [NAME] that you could like make the original awardee like a mentor for the next one, where it's like here's a guide functionally who's done this already to help you work through the the trials that you want to do.&nbsp;&nbsp;</q>
-                    </div>
-                  </div>
-                  <div style="margin-top:12px">
-                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
-                  </div>
-                </div>
-
-              </div>
+              
 
             </div>
 
@@ -1291,20 +1235,20 @@
         <div class="wrap">
 
           <div class="head">
-            <span class="brand" data-e="line">Advancing Innovation</span>
+            <span class="brand" data-e="line">Artificial Intelligence</span>
           </div>
 
-          <h2 class="title" data-nav-title=""><span data-e="line">Strategies That Have Worked</span></h2>
+          <h2 class="title" data-nav-title=""><span data-e="line">AI Governance</span></h2>
 
           <!-- The big idea for this theme, across the full width -->
-          <p class="statement callout"><span data-e="text">Throughout the focus group, participants were describing strategies for spread and scale that they had either seen work or they had experienced themselves</span></p>
+          <p class="statement callout"><span data-e="text">All participants felt strongly that AI Governance is an important aspect of AI use that OCDE has not discussed frankly. Throughout the focus group, participants kept returning to the idea of stronger AI governance at OCDE</span></p>
 
           <div class="grid tgrid">
 
             <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
             <div>
               <div class="cap" data-e="line">Sub-themes</div>
-              <div class="tabs" role="tablist"><div class="tab on" tabindex="0" role="tab" aria-selected="true">Providing Reflective Roadmaps</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Creating Defined Roles</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Ensuring a Champion is Charismatic</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Case Examples</div></div>
+              <div class="tabs" role="tablist"><div class="tab" tabindex="0" role="tab" aria-selected="false">OCDE's AI Philosophy</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Governance Structure</div><div class="tab on" tabindex="0" role="tab" aria-selected="true">Governance Council</div></div>
               <div style="margin-top:10px">
                 <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
               </div>
@@ -1313,25 +1257,98 @@
             <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
             <div class="panels">
 
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">OCDE's AI Philosophy</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Focus group participants stated that having honest and candid conversations about AI and the different ranges of comfort staff have with AI are important to have. Participants explained that there are many different perspectives on AI use depending on which division at OCDE you work at and depending on each person's personal philosophy towards AI. Participants explained that having explicit AI governance would assist with making clear decisions around best practices with AI, setting a good example for LEAs, prioritizing human development over AI and create space for more honest conversations around AI.</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I think we haven't really had a place to have that very frank [conversation]. I know in our division, in our unit, some of the conversations I overhear are like fervently don't use it at all, like ethically opposed, and then for some of us, it's we use it in certain ways. And I think like having that overarching conversation of like, what are some of the appropriate and maybe less appropriate ways to do this? How does it reflect on our work product when we use it? What does like disclosure really look like? And then like, are there reputational effects when you kind of overuse it and you don't really fine tune it and it looks very generic? Like, are there things that we haven't maybe taken the time to explore and chat about as a group because there are very different beliefs and thoughts around and opinions on AI and lots of really handy, useful ways that we can apply it. So I think it's we want to reconcile, but it's sort of like happening over here. But it's like if we're all in, we really need to all have this very candid and frank conversation about where do I stand, where when is it okay not to use it, so that we don't deskill. Like I think that having those kind of high level conversations, I know I would really appreciate it</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I think you need to let them know before you open it that you will create some sort of governance. The end goal is to we want to hear from you, put it all out there, and from this we want to figure out there will be some sort of hard lines. Here's the governance we're going to create that that's going to be communicated to everybody, and then within that, you know, here's that spectrum that you can use. You're not going to have full reign. You don't have to use it, but here's your bubble. Here's your governance, and then the expectation of knowing there are some hard lines.</q>
+                    </div>
+                  <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">So whether you like [AI] or not, it's just there all the time. And I think there is no clear expectation or guidance on its use, on its appropriateness, and where you, the human element, comes in and guiding it, which cannot be forgotten. Like it is supposed to be efficiency, like help, but it's not supposed to be the it, right? And I don't know if those hard discussions are actually held with the people that are responsible for driving it.</q>
+                    </div><div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I think there's also something to say that like we are an authoritative like institution in Orange County with education partners and schools and like number one I think we should model whatever we hope our districts are doing in terms of like creating guidelines on use of AI. So if we cultivate like a governance body like that, districts do the same, right? And that we're very transparent about how we did that, so that they could replicate it.&nbsp;&nbsp;</q>
+                    </div><div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I think that makes sense. Yeah, it's like broadly where we stand because yeah, even if there are people in the agency who think that like anything negative you say about AI is not allowed, like even if that sentiment even exists, we need to quash it because they need to understand like globally we're willing to have this tough conversation about like when is it a good idea? When should we maybe pull back and do it ourselves? How do we like just like the rest of the world is grappling with? If you can get something done faster, does that mean now you need to do more work for the same amount of time? Like, are we tempering our expectations?...it's just getting that conversation out there so we have like a shared set of values and mindset, and then some of it is brass tacks and details.&nbsp;</q>
+                    </div><div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Yeah, like not using it to do things that we don't know at all how to do ourselves because I can't. Then I can't do the whole human oversight. Yes, if you cannot do the human oversight, then don't do the AI oversight</q>
+                    </div></div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Governance Structure</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Focus group participants made recommendations for what a potential governance structure at OCDE could look like including cadence of meetings, meeting types and how to share information.</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I always like the idea of starting like getting a lot of ideas, then putting together a committee to sift through it, and then sharing back out. This is what we thought, and kind of just going through that iteration of like small group, big group, small group, big group. But then someone comes down and says, "Here's the final decision." That errs more on the side of caution than on the like free reign side.</q>
+                    </div>
+                  <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I agree. I think you need. It's nice to have a lot of ideas, but sometimes when you have too many; it just never really gets down to clarity or move forward. So the idea of big group to small group to ultimate decision maker is really important because sometimes when things are just nebulous, it's like we never seem to have clarity around things. So, the the bigger discussions should happen with as many people as possible for awareness. But then some of those decision making teams need to be a little bit smaller and strategic with representatives from different divisions to be able to move the work forward.&nbsp;</q>
+                    </div><div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Like I was thinking that maybe a general staff could be a way to introduce it, and then have people go back to either divisions or the unit meetings, and they can discuss it more. I wouldn't want a general staff to be the decision place, like you said, but that would be maybe a good place to kickstart something like that.&nbsp;</q>
+                    </div><div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">&nbsp;I think we would want as much input into like where do we see AI being appropriately used, where should we be careful in using it, and where should we absolutely not use it, and then things like when, how do we want to disclose it? So just like all the questions that we have, we sort of pose it to the large group and just get as much ideas as we can</q>
+                    </div></div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
               <div class="panel item on">
 
                 <div class="phead">
-                  <h4 class="ptitle" data-e="line">Providing Reflective Roadmaps</h4>
+                  <h4 class="ptitle" data-e="line">Governance Council</h4>
                   <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
                 </div>
 
-                <p class="pbody" data-e="text">Focus group participants stated that having previous awardees create detailed roadmaps to recount their experiences, detailing what they planned on doing and how they were able to stick to that plan or how they had to deviate. Focus group participants felt that providing these "reflective roadmaps" could be an essential part of future implementation and to ensure that the project feels doable for future teams who make take it on.&nbsp;</p>
+                <p class="pbody" data-e="text">Participants also made recommendations for who could be part of an AI governance group at OCDE. Participants emphasized that diversity in type of work, division at OCDE and feelings towards AI were important factors when deciding who should be on an AI governance committee.&nbsp;</p>
 
                 <div class="pq">
                   <div class="cap" data-e="line">In their words</div>
                   <div class="quotes list" data-list="">
                     <div class="quote item">
                       <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">You could even do something as structured like I think of like the payroll, like the business side, where it's like, here's how we paid for the people. Here were the things we did to enact the the fiscal portion. Like we got the money, but then dispersing the money is this whole other challenge, right? And so even something like that, where it's less about implementation, right? Because implementation will be so context dependent, but here are the pragmatics</q>
+                      <q data-e="text">I think some people who choose not to use AI because I think the pushback from them is is just as important. The resistance from people who either are not comfortable for whatever reason or just refuse to use it, and because I mean they may not need it. So I think their voice is is very much important.&nbsp;</q>
                     </div>
                     <div class="quote item">
                       <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">Step one is it could be this. Step two looks like that. Here's what we did, and then it got done. You know, because people often like, oh, that sounds like a daunting task. How would where would we even start? And if there's a thing that says like, well, here's how we did it, and here's the 32 things that we had to do. At least they might it might fill some gaps of fear&nbsp;</q>
+                      <q data-e="text">Direct educational staff, like the people who actually work with students and use the tools, are very important.&nbsp;</q>
                     </div>
                   </div>
                   <div style="margin-top:12px">
@@ -1341,85 +1358,7 @@
 
               </div>
 
-              <div class="panel item">
-
-                <div class="phead">
-                  <h4 class="ptitle" data-e="line">Creating Defined Roles</h4>
-                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
-                </div>
-
-                <p class="pbody" data-e="text">Focus group participants found that when projects were successful in multiple contexts, one contributing factor to success was the definition of clearly delineated roles for different team members. Participants described the stage of, "who is doing what" could sometimes be an awkward and prolonged stage during the implementation of a project and this stage would stop projects from really gaining the momentum they might have otherwise.&nbsp;</p>
-
-                <div class="pq">
-                  <div class="cap" data-e="line">In their words</div>
-                  <div class="quotes list" data-list="">
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">We had like a team that had completed the model all the way through [progress]. They were our [example]. So it's like that structure is what comes to mind when you're saying scaling...It wasn't like an entire district, but it was 12 very specific roles within your district that you had to commit to. So you had to have like a decision maker, you know, like a like a director or superintendent level for us, and then you had to have like a coordinator level with me, a student, a parent, community partner, teachers, administrator.</q>
-                    </div>
-                  </div>
-                  <div style="margin-top:12px">
-                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
-                  </div>
-                </div>
-
-              </div>
-
-              <div class="panel item">
-
-                <div class="phead">
-                  <h4 class="ptitle" data-e="line">Ensuring a Champion is Charismatic</h4>
-                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
-                </div>
-
-                <p class="pbody" data-e="text">Participants described that a single project may have multiple "champions", but the primary face of the project needs to be someone who is charismatic and is able to speak to many different stakeholder groups. Participants mentioned that how a project is pitched to a superintendent versus a teacher versus a student are all very different and if there is a primary champion of a project, they should be able to speak to all of those audiences.&nbsp;</p>
-
-                <div class="pq">
-                  <div class="cap" data-e="line">In their words</div>
-                  <div class="quotes list" data-list="">
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">I think a follow up would be find somebody in that space, and I hate to be so like esthetic wise, but somebody who's charismatic and is good at hyping up people with the idea because you need that initially. You got to get people that are like, I want to do that, but it can't just be to your point a slideshow of somebody saying this is what we did and here's the data that shows how impactful it was for the land and for the people</q>
-                    </div>
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">So the superintendent can have this brilliant idea, and he could think it's a wonderful thing, but if you don't have someone to speak to that teacher, it won't work&nbsp;</q>
-                    </div>
-                  </div>
-                  <div style="margin-top:12px">
-                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
-                  </div>
-                </div>
-
-              </div>
-
-              <div class="panel item">
-
-                <div class="phead">
-                  <h4 class="ptitle" data-e="line">Case Examples</h4>
-                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
-                </div>
-
-                <p class="pbody" data-e="text">Participants provided several examples from their work that were projects that had successfully spread and scale to many different schools and contexts.&nbsp;</p>
-
-                <div class="pq">
-                  <div class="cap" data-e="line">In their words</div>
-                  <div class="quotes list" data-list="">
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">Well, PBIS or AVID is what I was talking about, basically, and those were two very large programs. That both of them. Now I don't think AVID started with a grant, but I know for a fact that PBIS did. And in the beginning, when we had grant money for PBIS, we had multiple districts and schools that were invested in it, and that branched off to districts that actually stayed invested in it, even beyond the money being there. I think that character education was really important back then, and I think it's still very important now, and I think that had a lot to do with why the program stuck</q>
-                    </div>
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">[Describing OC Pathways] This year we have like 90, and we have one from every district, and they're working on an impact project, which they have they have to identify...And so they have to identify a need in their industry sector, or even if it's not a need, and they're just super excited about it, and they want to highlight it. Like we're gonna ride that as well. And so they're following a curriculum this year that is design and project-based learning,</q>
-                    </div>
-                  </div>
-                  <div style="margin-top:12px">
-                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
-                  </div>
-                </div>
-
-              </div>
+              
 
             </div>
 
@@ -1433,20 +1372,20 @@
         <div class="wrap">
 
           <div class="head">
-            <span class="brand" data-e="line">Advancing Innovation</span>
+            <span class="brand" data-e="line">Artificial Intelligence</span>
           </div>
 
-          <h2 class="title" data-nav-title=""><span data-e="line">Connecting With OC Educators</span></h2>
+          <h2 class="title" data-nav-title=""><span data-e="line">Professional Learning</span></h2>
 
           <!-- The big idea for this theme, across the full width -->
-          <p class="statement callout"><span data-e="text">In this theme, participants described different methods and strategies for connecting to Orange County educators and connecting Orange County educators with other partners</span></p>
+          <p class="statement callout"><span data-e="text">In this theme, participants described different methods and strategies providing AI professional learning to OCDE staff</span></p>
 
           <div class="grid tgrid">
 
             <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
             <div>
               <div class="cap" data-e="line">Sub-themes</div>
-              <div class="tabs" role="tablist"><div class="tab on" tabindex="0" role="tab" aria-selected="true">Live Experiences</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Bringing Funders to Educators</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Teacher Voice and Belief</div></div>
+              <div class="tabs" role="tablist"><div class="tab" tabindex="0" role="tab" aria-selected="false">Differentiated Instruction</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Content Specific Instruction</div><div class="tab on" tabindex="0" role="tab" aria-selected="true">Wes's Role</div></div>
               <div style="margin-top:10px">
                 <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
               </div>
@@ -1455,93 +1394,96 @@
             <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
             <div class="panels">
 
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Differentiated Instruction</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Participants explained that having more differentiated professional learning at OCDE would be helpful to continue their professional growth. Specifically, participants leaned on the MTSS tiers as an example where currently they feel internal AI professional learning is all Tier 1 and participants in this group are looking for more Tier 2 and Tier 3 options to continue their professional growth.&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">...for some of the higher tiered approaches in in terms of making our actual workflow more efficient. That's a different group and a different conversation because that uses AI at a little bit of a higher level, and we do need to know what the rules are and what is acceptable. And we do need to know: Are we allowed to integrate this with our Google? Are we allowed to like what are our firewalls? Because to your point, we don't know until we get there</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I know we're building the plane as we're flying it. It's scary, but we have to be willing to have those discussions at different levels, right, and in different sectors, because what happens on the Kalmus business side of making organizations work is a lot different. What's happening in the classroom, right? So that use looks very different, and and we have to acknowledge that. Like we're not all gonna, you know, once we get past like this could really help you with your emails. Okay, that's great. We all use email. That's fantastic. But at a point, we can't all be in the same discussion</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">And that tier two level of like development has to talk about the other things, and that's how we started talking about tools. We don't even know which tool we have. So many tools, we don't know which tools can integrate with what, what we're allowed to do</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Content Specific Instruction</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Focus group participants explained that more content specific instruction with AI would be very useful. Referring back to the MTSS tiers, they explained that Tier 1 instruction can generally be content agnostic, but as we move into Tier 2 or 3 instruction, it likely needs to be specific to a type of work or work area (e.g., data, web building, etc.).&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I was gonna say all of the PD should be more work specific. So, oh hey, this is how you're using the AI in a data world. This is how you're using AI with student data, or this is how you're using AI in the classroom. Hey, this team, I'm gonna make it around this way in a classroom.&nbsp;</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Yeah they could make it. Here's a structured time to come play. The topic is data. The topic is working with your emails. The topic is that people can just come in. This is my question. Nobody has the correct answer, but you talk about it together. You could discover something together, still in that playground area, or maybe someone does show up and they're like, "Actually, I have done this. I don't have all the answers, but I did this with it”</q>
+                    </div>
+                  <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">my thoughts just kind of went towards having more of a program specific consultant per se because I also don't know where like I have an idea of where AI can help me and the work I do, but I think if I have someone come look at my day to day, or as a as our as our program day to day, where the inefficiencies are and where AI benefits our program, like just kind of to like break it down further from like the groups, like even narrowing it down more to each unit, or if that's even possible.</q>
+                    </div></div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
               <div class="panel item on">
 
                 <div class="phead">
-                  <h4 class="ptitle" data-e="line">Live Experiences</h4>
+                  <h4 class="ptitle" data-e="line">Wes's Role</h4>
                   <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
                 </div>
 
-                <p class="pbody" data-e="text">Participants strongly felt that the best way to showcase the innovative projects was to do it live so that other educators, community partners and business leaders could experience them. Participants emphasized that the program as one that is, "funding innovative ideas" should represent similar innovation in its convenings, materials and other live events.&nbsp;</p>
+                <p class="pbody" data-e="text">Participants described that Wes's role as AI administrator may not always be the person delivering professional learning himself, especially as professional learning becomes more content specific. Participants explained that having Wes as a synthesizer, lead of the AI governance committee and organizer of professional learning could be good roles for him to play when it comes to internal professional growth with AI.</p>
 
                 <div class="pq">
                   <div class="cap" data-e="line">In their words</div>
                   <div class="quotes list" data-list="">
                     <div class="quote item">
                       <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">It'd be cool to have this in a conference center that is not just, I mean, not boring adult. It'd be like some very cool, innovative place, you know. So it's like an experience. It's an immersive experience with these ideas that people feel like, 'oh, I can get behind that, and I have got help and support'</q>
+                      <q data-e="text">Maybe Wes's role is like when we're talking about the philosophy and taking all the information from the different groups, like the skeptics and the lovers, and like part of his role is really reconciling all of the differences. Here's our philosophy, here's our stance</q>
                     </div>
                     <div class="quote item">
                       <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">If we're going to create transformative learning experiences for students, shouldn't we be creating transformative learning experiences for our organization.</q>
+                      <q data-e="text">Yeah. I would say he could be guy in the room that brings it in, and then often some other meeting, someone's bringing up, oh, hey, I want to know more about how I use it in data. Oh, I have someone that can probably come in, lead that PL for you, do this for you, or give you showing actual use cases that people here are actually using and exploring and getting feedback and whatnot.</q>
                     </div>
                     <div class="quote item">
                       <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">I also think in like replicating those experiences for adults. Like we're asking everyone to be innovative, but think about your K 12 experience, your college experience. We didn't do any of these things, so why are we the experts on that? And I was talking with my group. Like my number one pet peeve is when I go to like a training for something and it's supposed to be innovative, and they're reading PowerPoint slides to me. Like what a wasted opportunity not to recreate that learning experience for me. Yeah, so they can show me, and I can internalize it, and I can be inspired, and then I can adjust and adapt for my relevant audiences.</q>
-                    </div>
-                  </div>
-                  <div style="margin-top:12px">
-                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
-                  </div>
-                </div>
-
-              </div>
-
-              <div class="panel item">
-
-                <div class="phead">
-                  <h4 class="ptitle" data-e="line">Bringing Funders to Educators</h4>
-                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
-                </div>
-
-                <p class="pbody" data-e="text">Focus group participants felt a role OCDE staff could play is bringing in local business, corporations and community partners to educators so that educators with innovative ideas could potentially have their ideas funded at an OCDE event. Participants additionally considered the idea of utilizing the Bright Futures Foundation to act as a resource to acquire the funds or at least coordinate with local partners.&nbsp;</p>
-
-                <div class="pq">
-                  <div class="cap" data-e="line">In their words</div>
-                  <div class="quotes list" data-list="">
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">[What if] they received offer a day like a a conference whereby they share and showcase and with students there if possible what they accomplished and invite people you know in a summit and a summit and just say and here's and if you're interested here's how you replicate it transparently here's how much it cost, and then maybe OCDE, if they have more money from DA or whatnot, or maybe this Bright Futures Foundation could say, "You like that idea? You have the capacity to do it. You just don't have the money now. Bright Futures can give you that money"</q>
+                      <q data-e="text">Yeah, like I think Wes would be a good synthesizer in helping with that leadership team that makes the final decisions</q>
                     </div>
                     <div class="quote item">
                       <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">But you know, we we know a lot of sponsors that have worked with different other events that we've done, so you can get sponsors to because I think what's one of the ideas that one of these people have done?</q>
-                    </div>
-                  </div>
-                  <div style="margin-top:12px">
-                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
-                  </div>
-                </div>
-
-              </div>
-
-              <div class="panel item">
-
-                <div class="phead">
-                  <h4 class="ptitle" data-e="line">Teacher Voice and Belief</h4>
-                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
-                </div>
-
-                <p class="pbody" data-e="text">Participants once again emphasized that having teacher voice, agency and belief as part of the spread and scale process is crucial. At one point in the focus group, participants seemed to agree on the idea that teachers trust other teachers more than anyone else and if a prospective district was able to hear from a teacher who has implemented the project already, that would go a long way in a future district choosing to implement the innovative project.&nbsp;</p>
-
-                <div class="pq">
-                  <div class="cap" data-e="line">In their words</div>
-                  <div class="quotes list" data-list="">
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">[An example program] kind of switched it to like teachers or staff buy in to like believe in it. I think you really have to believe in it. If you're not required to do something in addition to. It has to come from within, like that. And not that that's the best answer because it's like okay, how do you get them to believe in?&nbsp;</q>
-                    </div>
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">It's the believing in it, and I think in order to believe in it, you have to give [teachers] a voice at the table.</q>
-                    </div>
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">[Teachers] need a practical way of doing it, so people need to have a way that it doesn't feel overwhelming, that it feels palatable, it feels realistic</q>
-                    </div>
-                    <div class="quote item">
-                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                      <q data-e="text">[Facilitator] Do you think teachers trust other teachers more than anyone else in like a school educational system?<br><br>[Participant] Oh, 100%. Yeah, and...for better for worse, they are the most critical audience that you could possibly have because they've seen it all.&nbsp;</q>
+                      <q data-e="text">[Facilitator] Should Wes always be leading AI professional learning?<br><br>[Participant] No</q>
                     </div>
                   </div>
                   <div style="margin-top:12px">
@@ -1559,11 +1501,11 @@
 
 
       <!-- ============================ SLIDE 7: THEME 4 (quote list) ============================ -->
-      <section class="slide theme on" id="t4" data-nav="Theme">
+      <section class="slide theme" id="t4" data-nav="Theme">
         <div class="wrap">
 
           <div class="head">
-            <span class="brand" data-e="line">Advancing Innovation</span>
+            <span class="brand" data-e="line">Artificial Intelligence</span>
           </div>
 
           <h2 class="title" data-nav-title=""><span data-e="line">Everyone's Biggest Recommendation</span></h2>
@@ -1576,33 +1518,39 @@
 
               <div class="takeaway item">
                 <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                <p class="tk-intro" data-e="text">Participant #1 emphasized that a showcase or convening that is innovative and interesting was their strongest recommendation to consider</p>
+                <p class="tk-intro" data-e="text">Participant #1 emphasized that their biggest recommendation was governance</p>
                 <div class="quote">
-                  <q data-e="text">I really like the showcase idea. Yeah, I think that if you have something that's working at a school that they're very proud of, that they want to continue on with, showcasing that to the rest of the district or to other schools that are Interested in having something like that program in their school or in their district, I think that's a that would be a great way to showcase it. I just really do think that there's power in in kids talking about their excitement in something and teachers being involved and talking about it</q>
+                  <q data-e="text">We need governance and clear use models.&nbsp;</q>
                 </div>
               </div>
 
               <div class="takeaway item">
                 <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                <p class="tk-intro" data-e="text">Participants #2 &amp; 3 both emphasized that teacher belief was the most critical piece to successful spread and scale</p>
+                <p class="tk-intro" data-e="text">Participants #2 &amp; 3 felt strongly that OCDE governance should emphasize development of staff skills over AI use</p>
                 <div class="quote">
-                  <q data-e="text">Get the teachers who are excited and passionate about it, and then give them the the platform to just you know make it make it known that like these people are passionate about it, and then...once that spark goes, [other teachers are] gonna see it, whether it's in the newsroom or whether it's in some other way, it's like, oh, that teacher is really excited about it.</q>
+                  <q data-e="text">Going to go back to my earlier statement that we need to invest more in our own intelligence and our own talents, and not throw everything into thinking AI does everything for us. AI is a feature, not a not the main not the main thing</q>
                 </div>
               </div>
 
               <div class="takeaway item">
                 <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                <p class="tk-intro" data-e="text">Participant #4 emphasized that a charismatic champion was their biggest takeaway</p>
+                <p class="tk-intro" data-e="text">Participant #4 also emphasized that their biggest recommendation was governance</p>
                 <div class="quote">
-                  <q data-e="text">You need a human at the forefront to hit all the levels that can talk to a superintendent, that can talk to the board of directors, that can make the pieces make sense for each and every audience that can go to the students, can go to the teachers, and tell their story of what this is and how it's going to be great. And then six months down the road, follow up and say this is why it was great. So you need that person to be able to champion it because you can have the greatest structure in the world, but your implementation will go way off if you don't have those key people in place to help sell it to all of the levels that need to be believing in it.</q>
+                  <q data-e="text">Yeah, I mean, I think those norms and expectations, the governance piece, letting people know that it's okay to have these kinds of conversations around like I don't I don't want to use it for this, or maybe we shouldn't use it for that</q>
                 </div>
               </div>
 
           <div class="takeaway item">
                 <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
-                <p class="tk-intro" data-e="text">Participant #5 added on to #4's biggest takeaway by stating a teacher would be a good choice for the "face" of a project</p>
+                <p class="tk-intro" data-e="text">Participant #5 emphasized that differentiated AI professional learning would be very helpful</p>
                 <div class="quote">
-                  <q data-e="text">And I would really make sure that...if you have the choice between having a director or a teacher be the proponent of the idea, go with the teacher.&nbsp;</q>
+                  <q data-e="text">That differentiated idea of where we have these different tiers and options for people, instead of just you know this fixed rigid thing because AI is not a fixed rigid thing either</q>
+                </div>
+              </div><div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participant #6 felt the biggest takeaway from the conversation was to ensure a governance structure that has dissenting voices on it</p>
+                <div class="quote">
+                  <q data-e="text">Definitely keep the resistance voices in the room when the decisions are being made about a final framework that's going to be applicable to everybody, and then kind of to [participant]'s point, help people think about AI as a strategic tool, not as the tool to do everything for you</q>
                 </div>
               </div></div>
 
@@ -1619,8 +1567,8 @@
     <!-- Bottom bar: back arrow, slide pills, forward arrow, Edit button -->
     <nav aria-label="Slides">
       <button class="ar" id="prev" type="button" aria-label="Previous slide">←</button>
-      <div class="pills" id="pills"><button class="pill" type="button">Title</button><button class="pill" type="button">Methods</button><button class="pill" type="button">Big Findings</button><button class="pill" type="button">1 · Spread and Scale</button><button class="pill" type="button">2 · Strategies That Have …</button><button class="pill" type="button">3 · Connecting With OC Ed…</button><button class="pill" type="button" aria-current="true">4 · Everyone's Biggest Re…</button></div>
-      <button class="ar" id="next" type="button" aria-label="Next slide" disabled="">→</button>
+      <div class="pills" id="pills"><button class="pill" type="button">Title</button><button class="pill" type="button" aria-current="true">Methods</button><button class="pill" type="button">Big Findings</button><button class="pill" type="button">1 · AI Lack of Clarity</button><button class="pill" type="button">2 · AI Governance</button><button class="pill" type="button">3 · Professional Learning</button><button class="pill" type="button">4 · Everyone's Biggest Re…</button></div>
+      <button class="ar" id="next" type="button" aria-label="Next slide">→</button>
       <button id="edbtn" class="ui" type="button">Edit</button>
     </nav>
 
@@ -2236,4 +2184,42 @@
 
 
 
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
 </body></html>

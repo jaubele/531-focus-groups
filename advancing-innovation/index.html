@@ -951,7 +951,7 @@
       <span>Click any text to change it. Use + and × to add or remove items.</span>
       <button id="addtheme" type="button" class="alt">+ Add a theme (sub-themes)</button>
       <button id="addlist" type="button" class="alt">+ Add a theme (quote list)</button>
-      <button id="rmtheme" type="button" class="alt">Remove this theme</button>
+      <button id="rmtheme" type="button" class="alt" hidden="">Remove this theme</button>
       <span class="sp"></span>
       <button id="sdraft" type="button" class="alt">Save draft</button>
       <button id="sfinal" type="button">Save final to share</button>
@@ -963,7 +963,7 @@
     <div id="stage">
 
       <!-- ============================== SLIDE 1: TITLE ============================== -->
-      <section class="slide cover" id="title" data-nav="Title" data-num="">
+      <section class="slide cover on" id="title" data-nav="Title" data-num="">
 
         <!-- Decoration behind everything: rings around the logo (top right) and mountains (bottom).
              The logo and mountain pictures are stored in the "PICTURES" block at the very end of this file. -->
@@ -1563,7 +1563,7 @@
 
 
       <!-- ============================ SLIDE 7: THEME 4 (quote list) ============================ -->
-      <section class="slide theme on" id="t4" data-nav="Theme">
+      <section class="slide theme" id="t4" data-nav="Theme">
         <div class="wrap">
 
           <div class="head">
@@ -1622,9 +1622,9 @@
 
     <!-- Bottom bar: back arrow, slide pills, forward arrow, Edit button -->
     <nav aria-label="Slides">
-      <button class="ar" id="prev" type="button" aria-label="Previous slide">←</button>
-      <div class="pills" id="pills"><button class="pill" type="button">Title</button><button class="pill" type="button">Methods</button><button class="pill" type="button">Big Findings</button><button class="pill" type="button">1 · Spread and Scale</button><button class="pill" type="button">2 · Strategies That Have …</button><button class="pill" type="button">3 · Connecting With OC Ed…</button><button class="pill" type="button" aria-current="true">4 · Everyone's Biggest Re…</button></div>
-      <button class="ar" id="next" type="button" aria-label="Next slide" disabled="">→</button>
+      <button class="ar" id="prev" type="button" aria-label="Previous slide" disabled="">←</button>
+      <div class="pills" id="pills"><button class="pill" type="button" aria-current="true">Title</button><button class="pill" type="button">Methods</button><button class="pill" type="button">Big Findings</button><button class="pill" type="button">1 · Spread and Scale</button><button class="pill" type="button">2 · Strategies That Have …</button><button class="pill" type="button">3 · Connecting With OC Ed…</button><button class="pill" type="button">4 · Everyone's Biggest Re…</button></div>
+      <button class="ar" id="next" type="button" aria-label="Next slide">→</button>
       <button id="edbtn" class="ui" type="button">Edit</button>
     </nav>
 
@@ -2237,4 +2237,42 @@
 
 
 
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
 </body></html>
