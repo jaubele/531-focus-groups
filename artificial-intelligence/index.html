@@ -1,0 +1,2239 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Focus Group Findings</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+
+  <style>
+    /* ==========================================================================
+       FOCUS GROUP DECK : STYLES
+       Sections:  1 Colors and fonts   2 Base   3 Layout   4 Shared pieces
+                  5 Title slide   6 Methods slide   7 Big findings slide
+                  8 Theme slides   9 Bottom navigation   10 Editor
+       ========================================================================== */
+
+
+    /* ---------- 1. COLORS AND FONTS (change the look of the whole deck here) ---------- */
+
+    :root {
+      --bg:    #0f3f73;                 /* slide background */
+      --panel: #18589c;                 /* cards and panels */
+      --line:  rgba(255, 255, 255, .16);
+      --fg:    #f4f7fb;                 /* main text */
+      --muted: #b9cce2;                 /* softer text */
+      --sand:  #e9b576;                 /* main accent */
+      --coral: #ee8d66;                 /* second accent */
+      --sky:   #8fb9e6;                 /* third accent */
+      --ink:   #0b2f57;                 /* dark text on light buttons */
+
+      --font-display: 'Poppins', system-ui, sans-serif;   /* headings */
+      --font-body:    'Inter', system-ui, sans-serif;     /* paragraphs */
+
+      color-scheme: dark;
+    }
+
+
+    /* ---------- 2. BASE ---------- */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--font-display);
+      margin: 0;
+      text-wrap: balance;
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sand);
+      outline-offset: 2px;
+    }
+
+
+    /* ---------- 3. LAYOUT (slides, page width, columns) ---------- */
+
+    #app {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* One slide is shown at a time. The one with class "on" is visible. */
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: none;
+      padding: clamp(20px, 4vh, 44px)
+               max(16px, env(safe-area-inset-left, 0px))
+               28px
+               max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    .slide.on {
+      display: block;
+      animation: fade-in .35s ease both;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide.on { animation: none; }
+      * { transition: none !important; }
+    }
+
+    /* Centered column that holds a slide's content */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-inline: clamp(0px, 3vw, 40px);
+    }
+
+    /* Generic two-column grid (used on Methods) */
+    .grid {
+      display: grid;
+      gap: clamp(18px, 3vw, 40px);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+    }
+
+
+    /* ---------- 4. SHARED PIECES ---------- */
+
+    /* Top bar of a slide (organization name) */
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: .14em;
+      font-size: 30px;
+      color: var(--sand);
+    }
+
+    /* Slide title */
+    h2.title {
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 700;
+    }
+
+    h2.title em {
+      font-style: normal;
+      color: var(--sand);
+    }
+
+    /* Intro paragraph */
+    .lede {
+      color: var(--muted);
+      max-width: 64ch;
+      font-size: 15.5px;
+    }
+
+    /* Small uppercase label above a block */
+    .cap {
+      font: 600 14px var(--font-display);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Big sentence with a sand bar on its left */
+    .callout {
+      border-left: 3px solid var(--sand);
+      padding: 2px 0 2px 14px;
+      font-size: 16px;
+    }
+
+    .statement {
+      font: 600 clamp(20px, 2.6vw, 28px)/1.25 var(--font-display);
+    }
+
+    .statement em {
+      font-style: normal;
+      color: var(--sand);
+    }
+
+    /* Rounded pill-shaped button */
+    .btn {
+      background: var(--sand);
+      color: var(--ink);
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 600;
+      font-family: var(--font-display);
+      width: max-content;
+    }
+
+
+    /* ---------- 5. TITLE SLIDE ---------- */
+
+    .cover .wrap {
+      justify-content: center;
+      gap: 26px;
+      position: relative;
+      padding-bottom: clamp(40px, 8vw, 140px);     /* keeps content clear of the mountains */
+    }
+
+    /* Title and button on the left, hero quote on the right */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: clamp(24px, 5vw, 72px);
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .cover-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .cover-main {
+      display: grid;
+      gap: 26px;
+      justify-items: start;
+    }
+
+    .cover h1 {
+      font-size: clamp(34px, 6vw, 68px);
+      font-weight: 700;
+      max-width: 13ch;
+    }
+
+    .cover h1 .sub {
+      display: block;
+      color: var(--sand);
+      font-size: .62em;
+      margin-top: 10px;
+      max-width: 20ch;
+    }
+
+    .meta {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta b {
+      display: block;
+      color: var(--fg);
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    /* Hero quote: one participant line, set large. Edit it in Edit mode. */
+    .hero-quote {
+      margin: 0;
+      position: relative;
+      padding-top: 58px;
+    }
+
+    .hero-quote::before {
+      content: "\201C";                  /* big opening quotation mark */
+      position: absolute;
+      top: -8px;
+      left: -4px;
+      font: 700 100px/1 var(--font-display);
+      color: var(--coral);
+    }
+
+    .hero-quote blockquote {
+      margin: 0;
+      font: 600 clamp(22px, 2.4vw, 32px)/1.3 var(--font-display);
+    }
+
+    .hero-quote figcaption {
+      margin-top: 14px;
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+
+
+    /* ----- Decoration behind the title slide: logo, rings, mountains ----- */
+
+    /* Holder that clips anything hanging off the edges of the slide */
+    .cover-deco {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* The logo and the rings are centered on this square.
+       Change "width" to make the logo bigger or smaller; the rings grow with it. */
+    .seal {
+      position: absolute;
+      top: clamp(16px, 4vh, 44px);
+      right: clamp(16px, 4vw, 56px);
+      width: max(9vw, 72px);
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Logo: half see-through. "opacity" 1 = solid, 0 = invisible.
+       The picture itself is stored at the very end of this file. */
+    .logo {
+      position: absolute;
+      inset: 0;
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: .5;
+    }
+
+    /* Rings around the logo. Each width is a percentage of the logo's width. */
+    .ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      aspect-ratio: 1 / 1;
+      border: 1.5px solid var(--sand);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: ring-in 1.2s ease both;
+      animation-delay: calc(var(--i) * .12s);
+    }
+
+    .ring:nth-child(1) { width: 190%; opacity: .40; }
+    .ring:nth-child(2) { width: 300%; opacity: .30; border-color: var(--sky); }
+    .ring:nth-child(3) { width: 440%; opacity: .22; }
+
+    @keyframes ring-in {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+    }
+
+    /* Mountains along the bottom edge (picture stored at the end of this file) */
+    .mountains {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      aspect-ratio: 1914 / 289;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    @media (max-width: 860px) {
+      .mountains { aspect-ratio: auto; height: 90px; background-size: cover; background-position: left bottom; }
+    }
+
+
+    /* ---------- 6. METHODS SLIDE ---------- */
+
+    /* Row of number tiles */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .tile {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+    }
+
+    .tile b {
+      display: block;
+      font: 700 clamp(28px, 4vw, 42px)/1.05 var(--font-display);
+      color: var(--sand);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tile span {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* "Who took part" pills */
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 13px;
+      color: var(--fg);
+      position: relative;
+    }
+
+    /* Numbered analysis steps (numbers are added automatically) */
+    .steps {
+      display: grid;
+      gap: 10px;
+      counter-reset: step;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 12px;
+      align-items: start;
+      position: relative;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sand);
+      color: var(--ink);
+      font: 700 13px var(--font-display);
+      display: grid;
+      place-items: center;
+    }
+
+    .step h4 {
+      font-size: 14.5px;
+    }
+
+    .step p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+
+    /* ---------- 7. BIG FINDINGS SLIDE ----------
+       Sand cards break up the blue, and a huge number sits behind each card's text.
+       The numbers are counted automatically (1, 2, 3, 4), so nothing to type.   */
+
+    .finds {
+      /* Card colors. For blue cards again, use these four lines instead:
+           --card-bg: var(--panel);  --card-ink: var(--fg);
+           --card-muted: var(--muted);  --card-num: rgba(255, 255, 255, .12);   */
+      --card-bg:    var(--sand);
+      --card-ink:   var(--ink);
+      --card-muted: rgba(11, 47, 87, .78);
+      --card-num:   rgba(11, 47, 87, .16);
+
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      counter-reset: finding;
+    }
+
+    @media (max-width: 760px) {
+      .finds { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .find {
+      background: var(--card-bg);
+      color: var(--card-ink);
+      border-radius: 12px;
+      padding: 24px 26px 22px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      position: relative;
+      overflow: hidden;                 /* the big number is allowed to run off the card edge */
+      counter-increment: finding;
+      transition: transform .2s ease;
+    }
+
+    .find:hover {
+      transform: translateY(-3px);
+    }
+
+    /* The oversized number */
+    .find::after {
+      content: counter(finding);
+      position: absolute;
+      top: -18px;
+      right: 10px;
+      font: 700 clamp(110px, 13vw, 170px)/1 var(--font-display);
+      color: var(--card-num);
+      pointer-events: none;
+    }
+
+    /* Everything else sits above the number */
+    .find > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .find .n {
+      font: 700 13px var(--font-display);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .find h3 {
+      font-size: 22px;
+      max-width: 85%;
+    }
+
+    .find p {
+      font-size: 14.5px;
+      color: var(--card-muted);
+      max-width: 92%;
+    }
+
+    .find a {
+      justify-self: start;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--card-ink);
+      text-decoration: none;
+      border: 0;
+      border-bottom: 2px solid currentColor;
+      background: none;
+      padding: 0 0 1px;
+    }
+
+    .find a:hover {
+      border-bottom-width: 3px;
+    }
+
+
+    /* ---------- 8. THEME SLIDES ----------
+       Top:     title, then the big statement across the full width
+       Below:   sub-theme list on the left, selected sub-theme on the right   */
+
+    .tgrid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    }
+
+    @media (max-width: 860px) {
+      .tgrid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Left: clickable sub-theme list (built by the script from the panels) */
+    .tabs {
+      display: grid;
+      gap: 8px;
+    }
+
+    .tab {
+      cursor: pointer;
+      border: 1px solid var(--line);           /* full outline on all four sides */
+      border-radius: 10px;
+      padding: 12px 14px 12px 18px;
+      font: 600 15px/1.3 var(--font-display);
+    }
+
+    .tab:hover {
+      border-color: rgba(255, 255, 255, .35);
+    }
+
+    .tab.on {
+      background: var(--panel);
+      box-shadow: inset 4px 0 0 var(--sand);   /* sand bar drawn inside the box, so the outline stays closed */
+    }
+
+    /* On phones the list becomes a row you can swipe sideways */
+    @media (max-width: 860px) {
+      .tabs  { display: flex; overflow-x: auto; padding-bottom: 4px; }
+      .tab   { flex: none; max-width: 75%; }
+    }
+
+    /* Right: the selected sub-theme. Only the panel with class "on" shows. */
+    .panels {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      min-height: 320px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.on {
+      display: grid;
+      gap: 14px;
+      animation: fade-in .25s ease both;
+    }
+
+    .phead {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ptitle {
+      font-size: 22px;
+    }
+
+    .pbody {
+      font-size: 15px;
+    }
+
+    /* Quote cards */
+    .quotes {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quote {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px 14px 52px;
+      position: relative;
+    }
+
+    .quote::before {
+      content: "\201C";                  /* big opening quotation mark */
+      position: absolute;
+      left: 16px;
+      top: 2px;
+      font: 700 52px/1 var(--font-display);
+      color: var(--coral);
+    }
+
+    .quote q {
+      display: block;
+      quotes: none;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+
+    /* ---------- 9. BOTTOM NAVIGATION ---------- */
+
+    nav {
+      border-top: 1px solid var(--line);
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px
+               max(12px, env(safe-area-inset-left, 0px))
+               calc(8px + env(safe-area-inset-bottom, 0px))
+               max(12px, env(safe-area-inset-right, 0px));
+    }
+
+    nav .ar {
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      flex: none;
+    }
+
+    nav .ar:hover:not(:disabled) {
+      border-color: var(--sand);
+      color: var(--sand);
+    }
+
+    nav .ar:disabled {
+      opacity: .3;
+      cursor: default;
+    }
+
+    .pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      padding: 2px;
+    }
+
+    .pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      flex: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: .04em;
+      padding: 4px 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill:hover {
+      color: var(--fg);
+    }
+
+    .pill[aria-current=true] {
+      background: var(--sand);
+      border-color: var(--sand);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+
+    /* ---------- THEME THAT IS A LIST OF TAKEAWAYS ---------- */
+
+    /* One row per participant: who and what they said on the left, their quote on the right */
+    .takeaways {
+      display: block;
+    }
+
+    .takeaway {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(200px, 30%) 1fr;
+      column-gap: clamp(18px, 3vw, 40px);
+      align-items: center;               /* intro is centered up and down next to the quote */
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .takeaway:first-child {
+      border-top: 0;
+    }
+
+    /* Left side: the one or two sentences above each quote */
+    .tk-intro {
+      margin: 0;
+      padding-left: 14px;
+      border-left: 4px solid var(--sand);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .tk-intro {
+      text-align: left;
+    }
+
+    /* The quote is the main point of each row, so it is a light card with dark text */
+    .takeaway .quote {
+      background: var(--fg);
+      border: 0;
+      border-left: 6px solid var(--coral);
+      color: var(--ink);
+      padding: 20px 24px 18px 60px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+    }
+
+    .takeaway .quote::before {
+      left: 18px;
+      top: 6px;
+      font-size: 60px;
+    }
+
+    .takeaway .quote q {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Narrow screens: stack the intro above the quote */
+    @media (max-width: 860px) {
+      .takeaway {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+    }
+
+
+    /* ---------- 10. EDITOR (only visible while editing) ---------- */
+
+    /* Anything with class "ed" is hidden until Edit is switched on */
+    .ed {
+      display: none;
+    }
+
+    body.editing .ed {
+      display: inline-flex;
+    }
+
+    /* The "final" version removes every editing control */
+    body[data-final] .ui {
+      display: none !important;
+    }
+
+    #edbtn {
+      flex: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    #edbtn:hover,
+    body.editing #edbtn {
+      border-color: var(--sand);
+      color: var(--sand);
+    }
+
+    /* Sand bar across the top with Save buttons */
+    #bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--sand);
+      color: var(--ink);
+      padding: 8px max(16px, env(safe-area-inset-left, 0px));
+      font-size: 13px;
+    }
+
+    body.editing #bar {
+      display: flex;
+    }
+
+    #bar b {
+      font-family: var(--font-display);
+    }
+
+    #bar button {
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    #bar button.alt {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    #bar span.sp {
+      flex: 1;
+    }
+
+    /* Dashed outline around text you can click and change */
+    body.editing [contenteditable=true] {
+      outline: 1px dashed rgba(233, 181, 118, .55);
+      outline-offset: 3px;
+      border-radius: 2px;
+      cursor: text;
+    }
+
+    body.editing [contenteditable=true]:focus {
+      outline: 2px solid var(--sand);
+      background: rgba(255, 255, 255, .06);
+    }
+
+    /* On the sand cards, the dashed edit outline is dark so it can be seen */
+    body.editing .find [contenteditable=true] {
+      outline-color: rgba(11, 47, 87, .5);
+    }
+
+    body.editing .find [contenteditable=true]:focus {
+      outline-color: var(--ink);
+      background: rgba(11, 47, 87, .08);
+    }
+
+    /* Round red "x" that removes an item */
+    .x {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--coral);
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .chip .x {
+      top: -8px;
+      right: -6px;
+    }
+
+    /* Dashed "+ Add ..." button */
+    .addb {
+      background: none;
+      border: 1px dashed var(--sand);
+      color: var(--sand);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      width: max-content;
+      align-items: center;
+    }
+
+    /* "Remove this sub-theme" button */
+    .rmp {
+      background: none;
+      border: 1px solid var(--coral);
+      color: var(--coral);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      margin-left: auto;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body class="">
+  <div id="app">
+
+    <!-- Sand bar with Save buttons (only visible while editing) -->
+    <div id="bar" class="ui" role="region" aria-label="Editor">
+      <b>Editing</b>
+      <span>Click any text to change it. Use + and × to add or remove items.</span>
+      <button id="addtheme" type="button" class="alt">+ Add a theme (sub-themes)</button>
+      <button id="addlist" type="button" class="alt">+ Add a theme (quote list)</button>
+      <button id="rmtheme" type="button" class="alt">Remove this theme</button>
+      <span class="sp"></span>
+      <button id="sdraft" type="button" class="alt">Save draft</button>
+      <button id="sfinal" type="button">Save final to share</button>
+      <button id="done" type="button" class="alt">Done editing</button>
+    </div>
+
+
+    <!-- ================================ SLIDES ================================ -->
+    <div id="stage">
+
+      <!-- ============================== SLIDE 1: TITLE ============================== -->
+      <section class="slide cover" id="title" data-nav="Title" data-num="">
+
+        <!-- Decoration behind everything: rings around the logo (top right) and mountains (bottom).
+             The logo and mountain pictures are stored in the "PICTURES" block at the very end of this file. -->
+        <div class="cover-deco" aria-hidden="true">
+          <div class="seal">
+            <span class="ring" style="--i:1"></span>
+            <span class="ring" style="--i:2"></span>
+            <span class="ring" style="--i:3"></span>
+            <div class="logo"></div>
+          </div>
+          <div class="mountains"></div>
+        </div>
+
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line">Orange County Department of Education</span>
+          </div>
+
+          <div class="cover-grid">
+
+            <!-- Left: title, date, button -->
+            <div class="cover-main">
+              <h1>
+                <span data-e="line">Focus Group Findings</span>
+                <span class="sub"><span data-e="line">Artificial Intelligence</span></span>
+              </h1>
+
+              <div class="meta">
+                <div>Date<b><span data-e="line">December 2026</span></b></div>
+              </div>
+
+              <button class="btn" type="button" data-go="1">Continue</button>
+            </div>
+
+            <!-- Right: hero quote (change the words, or the line below it, in Edit mode) -->
+            <figure class="hero-quote">
+              <blockquote data-e="text">INSERT QUOTE HERE</blockquote>
+              <figcaption data-e="line">Focus group participant</figcaption>
+            </figure>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================= SLIDE 2: METHODS ============================= -->
+      <section class="slide" id="methods" data-nav="Methods" data-num="">
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line"></span>
+          </div>
+
+          <h2 class="title"><span data-e="line">Methods</span></h2>
+
+          <!-- Number tiles. To add one, copy a whole <div class="tile"> block. -->
+          <div class="tiles">
+              <div class="tile">
+                <b data-e="line">1</b>
+                <span data-e="line">focus group</span>
+              </div>
+              <div class="tile">
+                <b data-e="line">6</b>
+                <span data-e="line">participants</span>
+              </div>
+              <div class="tile">
+                <b data-e="line">60</b>
+                <span data-e="line">minute session</span>
+              </div>
+          </div>
+
+          <div class="grid">
+
+            <!-- Left: who took part, and how they were recruited -->
+            <div class="stack">
+              <div>
+                <div class="cap" data-e="line">Who took part</div>
+                <div class="chips list" data-list="">
+                    <span class="chip item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <span data-e="line">5 staff in Educational or Student Services</span>
+                    </span>
+                    <span class="chip item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <span data-e="line">1 staff in ACCESS</span>
+                    </span>
+                </div>
+                <button class="ed addb" type="button" data-add="">+ Add a group</button>
+              </div>
+
+              <p class="lede" data-e="text">Participants voluntarily signed up to take part in the focus group sessions when they completed a Google Form at the September General staff meeting. The Google Form asked them which, if any, focus groups they would like to participate in, largely centered around the different areas of the 5-3-1 Initiative. Based on the focus groups respondents stated they would like to participate in, they were then placed in at least one of those topic areas. After placement, participants then decided if they would still like to participate in the focus group to which they had been assigned.</p>
+            </div>
+
+            <!-- Right: how the focus groups were analyzed (numbers are automatic) -->
+            <div class="stack">
+              <div class="cap" data-e="line">How we analyzed what we heard</div>
+              <div class="steps list" data-list="">
+                  <div class="step item">
+                    <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                    <div>
+                      <h4 data-e="line">Step one</h4>
+                      <p data-e="text">Focus group protocols were created based on the feedback received from your team in Symposium #1 on areas where you were looking for feedback or support.</p>
+                    </div>
+                  </div>
+                  <div class="step item">
+                    <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                    <div>
+                      <h4 data-e="line">Step two</h4>
+                      <p data-e="text">Focus groups were conducted, recorded and transcribed.</p>
+                    </div>
+                  </div>
+                  <div class="step item">
+                    <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                    <div>
+                      <h4 data-e="line">Step three</h4>
+                      <p data-e="text">Joseph analyzed the focus group transcripts for major themes, takeaways and recommendations.</p>
+                    </div>
+                  </div>
+              </div>
+              <button class="ed addb" type="button" data-add="">+ Add a step</button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- =========================== SLIDE 3: BIG FINDINGS =========================== -->
+      <section class="slide" id="findings" data-nav="Big Findings" data-num="">
+        <div class="wrap">
+
+          <div class="head"></div>
+
+          <h2 class="title"><span data-e="line">Big Findings</span></h2>
+
+          <!-- Four finding cards. Each "See theme" link opens the matching theme slide. -->
+          <div class="finds">
+
+              <div class="find">
+                <span class="n"></span>
+                <h3 data-e="line">Getting belief from all levels is critical</h3>
+                <p data-e="text">Focus group participants emphasized that all levels of school believing in the project is critical, especially teachers.</p>
+                <a href="#t1" data-go-id="t1">See theme 1 →</a>
+              </div>
+
+              <div class="find">
+                <span class="n"></span>
+                <h3 data-e="line">Strategies for Spread and Scale</h3>
+                <p data-e="text">Focus group participants provided strong examples of previous projects that had successfully spread and scale across contexts.</p>
+                <a href="#t2" data-go-id="t2">See theme 2 →</a>
+              </div>
+
+              <div class="find">
+                <span class="n"></span>
+                <h3 data-e="line">Connecting with Orange County Educators</h3>
+                <p data-e="text">Participants emphasized that the best way to get educators excited about these projects was to have them experience the projects live.</p>
+                <a href="#t3" data-go-id="t3">See theme 3 →</a>
+              </div>
+
+              <div class="find">
+                <span class="n"></span>
+                <h3 data-e="line">Everyone's Biggest Recommendation</h3>
+                <p data-e="text">Each focus group participant gave their most important takeaway or recommendation from the discussion.</p>
+                <a href="#t4" data-go-id="t4">See theme 4 →</a>
+              </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================ SLIDE 4: THEME 1 ============================ -->
+      <section class="slide theme" id="t1" data-nav="Theme">
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line">Advancing Innovation</span>
+          </div>
+
+          <h2 class="title" data-nav-title=""><span data-e="line">Spread and Scale</span></h2>
+
+          <!-- The big idea for this theme, across the full width -->
+          <p class="statement callout"><span data-e="text">The spread and scale theme of the focus group asked focus group attendees to think about what are the conditions for success for a project to move beyond its original implementation context. </span></p>
+
+          <div class="grid tgrid">
+
+            <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
+            <div>
+              <div class="cap" data-e="line">Sub-themes</div>
+              <div class="tabs" role="tablist"><div class="tab on" tabindex="0" role="tab" aria-selected="true">Identifying Gatekeepers</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Getting Belief from All Stakeholders</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Teachers Are Critical</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Other Recommendations</div></div>
+              <div style="margin-top:10px">
+                <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
+              </div>
+            </div>
+
+            <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
+            <div class="panels">
+
+              <div class="panel item on">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Identifying Gatekeepers</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Participants discussed how identifying gatekeepers in a system is a critical component when translating a program or intervention to another context. Importantly, participants discussed that gatekeepers exist at all levels such as a Superintendent, Director and even teachers that are defacto leaders for their content area or grade level. Identifying these people and getting their buy-in to a project before implementation is critical.</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I think you're right that [a gatekeeper] could be anyone, but you need people with power to be able to champion it</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I think there is something to be said about the key players and the people who come in that can bridge that gap, because to your point, you have risk management who's saying no, you can't do this, right? And you need your data points to then sell them on that. So if you don't have those key players that come in to help, then make this palatable for all of your people, you kind of won't end up anywhere. You get stonewalled at one place or another continuously.</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Getting Belief from All Stakeholders</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">In addition to identifying gatekeepers, focus group participants discussed the importance of having belief in the program or project from all stakeholder groups, but in particular the belief of teachers. Those in the focus group differentiated between the idea of buy-in and belief. They saw buy-in as a commoditiy that we could acquire, but belief as something that outlasts a funding initiative and goes deeper. Those in the focus described that ensuring staff have voice and agency when implementing programs is key to getting their belief.s</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">You have to make it something that the kids can be excited about and the teachers can be invested in, and if it's really difficult for them to adjust to something, if it's added to their day, if it's something extra that they have to do, I don't see them being invested in it, no matter how innovative it is, and if the kids, if if it doesn't stick on the kid level</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">So like I think [NAME]'s example was perfect because yeah you crushed it on the student involvement [piece] like anything in our world where you want that traction, [you need support] from staff students families</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Teachers Are Critical</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">While focus group participants discussed the importance of many stakeholder groups, they consistently kept coming back to the importance of teacher belief of a program for its success. Not only did participants identify teachers as the ones ultimately implementing a program, but they also identified teachers as the ones who help to drive much of school culture. Therefore, the implementation of a program and its successful transfer to another context lies heavily on the influence of teachers.</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">And I think like with both what [NAME] is saying is like it has to be easy and it has to be meaningful, and both the staff and the students have to be invested</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">But I mean, you know, this is just if if you don't have a teacher that's going to say that's a great idea and I'm going to do it, and and you might have just one. But that's really all it takes because if one teacher wants to do it, then that might light the spark.</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I think it would die there if you don't have a passionate teacher that's going to want to champion it</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Other Recommendations</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">This sub-theme is comprised of other one off recommendations from focus group participants. One recommendation is to consider how success of spread and scale is defined, the other is to setup previous grantee mentors for future cohorts.</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">And I think it's important, lastly, to say, how are you defining success? So if you're saying success is every district in every you know 10 schools in a district are using it, you might not get to 10. But if you reshape your idea of success and say, what if five? What if seven teachers? Is that not innovative? Is that not you know? Because I feel like sometimes we just say it's got to be this big massive thing, and it'd be great if it was. But oftentimes, if you reach a few, that's still success, you know.</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I'm hearing from you, [NAME] that you could like make the original awardee like a mentor for the next one, where it's like here's a guide functionally who's done this already to help you work through the the trials that you want to do.&nbsp;&nbsp;</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================ SLIDE 5: THEME 2 ============================ -->
+      <section class="slide theme" id="t2" data-nav="Theme">
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line">Advancing Innovation</span>
+          </div>
+
+          <h2 class="title" data-nav-title=""><span data-e="line">Strategies That Have Worked</span></h2>
+
+          <!-- The big idea for this theme, across the full width -->
+          <p class="statement callout"><span data-e="text">Throughout the focus group, participants were describing strategies for spread and scale that they had either seen work or they had experienced themselves</span></p>
+
+          <div class="grid tgrid">
+
+            <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
+            <div>
+              <div class="cap" data-e="line">Sub-themes</div>
+              <div class="tabs" role="tablist"><div class="tab on" tabindex="0" role="tab" aria-selected="true">Providing Reflective Roadmaps</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Creating Defined Roles</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Ensuring a Champion is Charismatic</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Case Examples</div></div>
+              <div style="margin-top:10px">
+                <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
+              </div>
+            </div>
+
+            <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
+            <div class="panels">
+
+              <div class="panel item on">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Providing Reflective Roadmaps</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Focus group participants stated that having previous awardees create detailed roadmaps to recount their experiences, detailing what they planned on doing and how they were able to stick to that plan or how they had to deviate. Focus group participants felt that providing these "reflective roadmaps" could be an essential part of future implementation and to ensure that the project feels doable for future teams who make take it on.&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">You could even do something as structured like I think of like the payroll, like the business side, where it's like, here's how we paid for the people. Here were the things we did to enact the the fiscal portion. Like we got the money, but then dispersing the money is this whole other challenge, right? And so even something like that, where it's less about implementation, right? Because implementation will be so context dependent, but here are the pragmatics</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Step one is it could be this. Step two looks like that. Here's what we did, and then it got done. You know, because people often like, oh, that sounds like a daunting task. How would where would we even start? And if there's a thing that says like, well, here's how we did it, and here's the 32 things that we had to do. At least they might it might fill some gaps of fear&nbsp;</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Creating Defined Roles</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Focus group participants found that when projects were successful in multiple contexts, one contributing factor to success was the definition of clearly delineated roles for different team members. Participants described the stage of, "who is doing what" could sometimes be an awkward and prolonged stage during the implementation of a project and this stage would stop projects from really gaining the momentum they might have otherwise.&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">We had like a team that had completed the model all the way through [progress]. They were our [example]. So it's like that structure is what comes to mind when you're saying scaling...It wasn't like an entire district, but it was 12 very specific roles within your district that you had to commit to. So you had to have like a decision maker, you know, like a like a director or superintendent level for us, and then you had to have like a coordinator level with me, a student, a parent, community partner, teachers, administrator.</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Ensuring a Champion is Charismatic</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Participants described that a single project may have multiple "champions", but the primary face of the project needs to be someone who is charismatic and is able to speak to many different stakeholder groups. Participants mentioned that how a project is pitched to a superintendent versus a teacher versus a student are all very different and if there is a primary champion of a project, they should be able to speak to all of those audiences.&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I think a follow up would be find somebody in that space, and I hate to be so like esthetic wise, but somebody who's charismatic and is good at hyping up people with the idea because you need that initially. You got to get people that are like, I want to do that, but it can't just be to your point a slideshow of somebody saying this is what we did and here's the data that shows how impactful it was for the land and for the people</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">So the superintendent can have this brilliant idea, and he could think it's a wonderful thing, but if you don't have someone to speak to that teacher, it won't work&nbsp;</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Case Examples</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Participants provided several examples from their work that were projects that had successfully spread and scale to many different schools and contexts.&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Well, PBIS or AVID is what I was talking about, basically, and those were two very large programs. That both of them. Now I don't think AVID started with a grant, but I know for a fact that PBIS did. And in the beginning, when we had grant money for PBIS, we had multiple districts and schools that were invested in it, and that branched off to districts that actually stayed invested in it, even beyond the money being there. I think that character education was really important back then, and I think it's still very important now, and I think that had a lot to do with why the program stuck</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">[Describing OC Pathways] This year we have like 90, and we have one from every district, and they're working on an impact project, which they have they have to identify...And so they have to identify a need in their industry sector, or even if it's not a need, and they're just super excited about it, and they want to highlight it. Like we're gonna ride that as well. And so they're following a curriculum this year that is design and project-based learning,</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================ SLIDE 6: THEME 3 ============================ -->
+      <section class="slide theme" id="t3" data-nav="Theme">
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line">Advancing Innovation</span>
+          </div>
+
+          <h2 class="title" data-nav-title=""><span data-e="line">Connecting With OC Educators</span></h2>
+
+          <!-- The big idea for this theme, across the full width -->
+          <p class="statement callout"><span data-e="text">In this theme, participants described different methods and strategies for connecting to Orange County educators and connecting Orange County educators with other partners</span></p>
+
+          <div class="grid tgrid">
+
+            <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
+            <div>
+              <div class="cap" data-e="line">Sub-themes</div>
+              <div class="tabs" role="tablist"><div class="tab on" tabindex="0" role="tab" aria-selected="true">Live Experiences</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Bringing Funders to Educators</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Teacher Voice and Belief</div></div>
+              <div style="margin-top:10px">
+                <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
+              </div>
+            </div>
+
+            <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
+            <div class="panels">
+
+              <div class="panel item on">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Live Experiences</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Participants strongly felt that the best way to showcase the innovative projects was to do it live so that other educators, community partners and business leaders could experience them. Participants emphasized that the program as one that is, "funding innovative ideas" should represent similar innovation in its convenings, materials and other live events.&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">It'd be cool to have this in a conference center that is not just, I mean, not boring adult. It'd be like some very cool, innovative place, you know. So it's like an experience. It's an immersive experience with these ideas that people feel like, 'oh, I can get behind that, and I have got help and support'</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">If we're going to create transformative learning experiences for students, shouldn't we be creating transformative learning experiences for our organization.</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I also think in like replicating those experiences for adults. Like we're asking everyone to be innovative, but think about your K 12 experience, your college experience. We didn't do any of these things, so why are we the experts on that? And I was talking with my group. Like my number one pet peeve is when I go to like a training for something and it's supposed to be innovative, and they're reading PowerPoint slides to me. Like what a wasted opportunity not to recreate that learning experience for me. Yeah, so they can show me, and I can internalize it, and I can be inspired, and then I can adjust and adapt for my relevant audiences.</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Bringing Funders to Educators</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Focus group participants felt a role OCDE staff could play is bringing in local business, corporations and community partners to educators so that educators with innovative ideas could potentially have their ideas funded at an OCDE event. Participants additionally considered the idea of utilizing the Bright Futures Foundation to act as a resource to acquire the funds or at least coordinate with local partners.&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">[What if] they received offer a day like a a conference whereby they share and showcase and with students there if possible what they accomplished and invite people you know in a summit and a summit and just say and here's and if you're interested here's how you replicate it transparently here's how much it cost, and then maybe OCDE, if they have more money from DA or whatnot, or maybe this Bright Futures Foundation could say, "You like that idea? You have the capacity to do it. You just don't have the money now. Bright Futures can give you that money"</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">But you know, we we know a lot of sponsors that have worked with different other events that we've done, so you can get sponsors to because I think what's one of the ideas that one of these people have done?</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Teacher Voice and Belief</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Participants once again emphasized that having teacher voice, agency and belief as part of the spread and scale process is crucial. At one point in the focus group, participants seemed to agree on the idea that teachers trust other teachers more than anyone else and if a prospective district was able to hear from a teacher who has implemented the project already, that would go a long way in a future district choosing to implement the innovative project.&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">[An example program] kind of switched it to like teachers or staff buy in to like believe in it. I think you really have to believe in it. If you're not required to do something in addition to. It has to come from within, like that. And not that that's the best answer because it's like okay, how do you get them to believe in?&nbsp;</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">It's the believing in it, and I think in order to believe in it, you have to give [teachers] a voice at the table.</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">[Teachers] need a practical way of doing it, so people need to have a way that it doesn't feel overwhelming, that it feels palatable, it feels realistic</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">[Facilitator] Do you think teachers trust other teachers more than anyone else in like a school educational system?<br><br>[Participant] Oh, 100%. Yeah, and...for better for worse, they are the most critical audience that you could possibly have because they've seen it all.&nbsp;</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================ SLIDE 7: THEME 4 (quote list) ============================ -->
+      <section class="slide theme on" id="t4" data-nav="Theme">
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line">Advancing Innovation</span>
+          </div>
+
+          <h2 class="title" data-nav-title=""><span data-e="line">Everyone's Biggest Recommendation</span></h2>
+
+          <!-- The big idea for this theme, across the full width -->
+          <p class="statement callout"><span data-e="text">Each focus group participant gave their most important takeaway or recommendation from the discussion.</span></p>
+
+          <!-- One block per item: a short sentence of context, then the quote -->
+          <div class="takeaways list" data-list="">
+
+              <div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participant #1 emphasized that a showcase or convening that is innovative and interesting was their strongest recommendation to consider</p>
+                <div class="quote">
+                  <q data-e="text">I really like the showcase idea. Yeah, I think that if you have something that's working at a school that they're very proud of, that they want to continue on with, showcasing that to the rest of the district or to other schools that are Interested in having something like that program in their school or in their district, I think that's a that would be a great way to showcase it. I just really do think that there's power in in kids talking about their excitement in something and teachers being involved and talking about it</q>
+                </div>
+              </div>
+
+              <div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participants #2 &amp; 3 both emphasized that teacher belief was the most critical piece to successful spread and scale</p>
+                <div class="quote">
+                  <q data-e="text">Get the teachers who are excited and passionate about it, and then give them the the platform to just you know make it make it known that like these people are passionate about it, and then...once that spark goes, [other teachers are] gonna see it, whether it's in the newsroom or whether it's in some other way, it's like, oh, that teacher is really excited about it.</q>
+                </div>
+              </div>
+
+              <div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participant #4 emphasized that a charismatic champion was their biggest takeaway</p>
+                <div class="quote">
+                  <q data-e="text">You need a human at the forefront to hit all the levels that can talk to a superintendent, that can talk to the board of directors, that can make the pieces make sense for each and every audience that can go to the students, can go to the teachers, and tell their story of what this is and how it's going to be great. And then six months down the road, follow up and say this is why it was great. So you need that person to be able to champion it because you can have the greatest structure in the world, but your implementation will go way off if you don't have those key people in place to help sell it to all of the levels that need to be believing in it.</q>
+                </div>
+              </div>
+
+          <div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participant #5 added on to #4's biggest takeaway by stating a teacher would be a good choice for the "face" of a project</p>
+                <div class="quote">
+                  <q data-e="text">And I would really make sure that...if you have the choice between having a director or a teacher be the proponent of the idea, go with the teacher.&nbsp;</q>
+                </div>
+              </div></div>
+
+          <div>
+            <button class="ed addb" type="button" data-add="">+ Add a takeaway</button>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- Bottom bar: back arrow, slide pills, forward arrow, Edit button -->
+    <nav aria-label="Slides">
+      <button class="ar" id="prev" type="button" aria-label="Previous slide">←</button>
+      <div class="pills" id="pills"><button class="pill" type="button">Title</button><button class="pill" type="button">Methods</button><button class="pill" type="button">Big Findings</button><button class="pill" type="button">1 · Spread and Scale</button><button class="pill" type="button">2 · Strategies That Have …</button><button class="pill" type="button">3 · Connecting With OC Ed…</button><button class="pill" type="button" aria-current="true">4 · Everyone's Biggest Re…</button></div>
+      <button class="ar" id="next" type="button" aria-label="Next slide" disabled="">→</button>
+      <button id="edbtn" class="ui" type="button">Edit</button>
+    </nav>
+
+  </div>
+
+
+  <!-- Blank themes copied by the "+ Add a theme" buttons. Not shown on screen. -->
+  <template id="tpl-theme">
+    <section class="slide theme" id="" data-nav="Theme">
+      <div class="wrap">
+
+        <div class="head">
+          <span class="brand" data-e="line">Advancing Innovation</span>
+        </div>
+
+        <h2 class="title" data-nav-title=""><span data-e="line">New theme: write its name</span></h2>
+
+        <!-- The big idea for this theme, across the full width -->
+        <p class="statement callout"><span data-e="text">State this theme’s finding in one sentence. Lead with what participants said.</span></p>
+
+        <div class="grid tgrid">
+
+          <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
+          <div>
+            <div class="cap" data-e="line">Sub-themes</div>
+            <div class="tabs" role="tablist"></div>
+            <div style="margin-top:10px">
+              <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
+            </div>
+          </div>
+
+          <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
+          <div class="panels">
+
+            <div class="panel item on">
+
+              <div class="phead">
+                <h4 class="ptitle" data-e="line">Sub-theme name</h4>
+                <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+              </div>
+
+              <p class="pbody" data-e="text">Describe what participants said about this sub-theme. Keep it to one or two sentences.</p>
+
+              <div class="pq">
+                <div class="cap" data-e="line">In their words</div>
+                <div class="quotes list" data-list="">
+                  <div class="quote item">
+                    <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                    <q data-e="text">Paste a participant quote here. Use their words, trimmed only for length.</q>
+                  </div>
+                </div>
+                <div style="margin-top:12px">
+                  <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-list">
+    <section class="slide theme" id="" data-nav="Theme">
+      <div class="wrap">
+
+        <div class="head">
+          <span class="brand" data-e="line">Advancing Innovation</span>
+        </div>
+
+        <h2 class="title" data-nav-title=""><span data-e="line">New theme: write its name</span></h2>
+
+        <!-- The big idea for this theme, across the full width -->
+        <p class="statement callout"><span data-e="text">State this theme’s finding in one sentence. Lead with what participants said.</span></p>
+
+        <!-- One block per item: a short sentence of context, then the quote -->
+        <div class="takeaways list" data-list="">
+
+            <div class="takeaway item">
+              <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+              <p class="tk-intro" data-e="text">Write one or two sentences that introduce this participant’s takeaway.</p>
+              <div class="quote">
+                <q data-e="text">Paste a participant quote here. Use their words, trimmed only for length.</q>
+              </div>
+            </div>
+
+        </div>
+
+        <div>
+          <button class="ed addb" type="button" data-add="">+ Add a takeaway</button>
+        </div>
+
+      </div>
+    </section>
+  </template>
+
+
+  <script>
+    /* ==========================================================================
+       FOCUS GROUP DECK : SCRIPT
+       Sections:  1 Setup   2 Bottom navigation   3 Sub-theme list
+                  4 Clicks   5 Editing   6 Saving   7 Start
+       ========================================================================== */
+
+    (function () {
+
+
+      /* ---------- 1. SETUP ---------- */
+
+      var body    = document.body;
+      var FINAL   = body.hasAttribute('data-final');   // true in the "Save final" version
+      var editing = false;                             // is Edit switched on?
+      var dirty   = false;                             // are there unsaved changes?
+      var current = 0;                                 // index of the slide on screen
+
+      var QUOTE_PROMPT = 'Paste a participant quote here. Use their words, trimmed only for length.';
+      var INTRO_PROMPT = 'Write one or two sentences that introduce this participant\u2019s takeaway.';
+      var BODY_PROMPT  = 'Describe what participants said about this sub-theme. Keep it to one or two sentences.';
+
+      // Short helpers for finding things on the page
+      function $(selector, root)  { return (root || document).querySelector(selector); }
+      function $$(selector, root) { return [].slice.call((root || document).querySelectorAll(selector)); }
+
+      var slides = $$('.slide');
+      var pills  = $('#pills');
+      var stage  = $('#stage');
+
+
+      /* ---------- 2. BOTTOM NAVIGATION ---------- */
+
+      // Text shown on a slide's pill at the bottom of the screen
+      function pillLabel(slide) {
+        var title = slide.querySelector('[data-nav-title]');
+
+        // Theme slides: "1 · Spread and Scale"  (a leading "Theme two:" is dropped)
+        if (title) {
+          var text  = title.textContent.trim();
+          var match = /^theme\s+\w+\s*:\s*/i.exec(text);
+          if (match) text = text.slice(match[0].length);
+          if (text.length > 22) text = text.slice(0, 21) + '…';
+          return themeNumber(slide) + ' · ' + text;
+        }
+
+        // Other slides use their data-nav text
+        return slide.dataset.nav;
+      }
+
+      // A theme's number is its position among the theme slides (so it updates when themes are added or removed)
+      function themeNumber(slide) {
+        return $$('.slide.theme').indexOf(slide) + 1;
+      }
+
+      // Rebuild every pill from scratch
+      function buildPills() {
+        pills.innerHTML = '';
+
+        slides.forEach(function (slide, i) {
+          var pill = document.createElement('button');
+          pill.className = 'pill';
+          pill.type = 'button';
+          pill.textContent = pillLabel(slide);
+          pill.onclick = function () { go(i); };
+          if (i === current) pill.setAttribute('aria-current', 'true');
+          pills.appendChild(pill);
+        });
+      }
+
+      function slideIndex(id) {
+        for (var i = 0; i < slides.length; i++) {
+          if (slides[i].id === id) return i;
+        }
+        return -1;
+      }
+
+      // Show one slide (and, if "remember" is true, put its id in the address bar)
+      function show(i, remember) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        current = i;
+
+        slides.forEach(function (slide, k) {
+          slide.classList.toggle('on', k === i);
+        });
+
+        $$('.pill').forEach(function (pill, k) {
+          if (k === i) {
+            pill.setAttribute('aria-current', 'true');
+            pill.scrollIntoView({ block: 'nearest', inline: 'center' });
+          } else {
+            pill.removeAttribute('aria-current');
+          }
+        });
+
+        var rm = $('#rmtheme');
+        if (rm) rm.hidden = !slides[i].classList.contains('theme');
+
+        $('#prev').disabled = (i === 0);
+        $('#next').disabled = (i === slides.length - 1);
+        slides[i].scrollTop = 0;
+
+        if (remember) {
+          try { history.replaceState(null, '', '#' + slides[i].id); }
+          catch (e) { try { location.hash = slides[i].id; } catch (x) {} }
+        }
+      }
+
+      function go(i) { show(i, true); }
+
+      // Open the slide named in the address bar (for example ...#t2)
+      function showFromAddress() {
+        var i = slideIndex((location.hash || '').replace('#', ''));
+        show(i < 0 ? 0 : i, false);
+      }
+
+      window.addEventListener('hashchange', showFromAddress);
+
+      $('#prev').onclick = function () { go(current - 1); };
+      $('#next').onclick = function () { go(current + 1); };
+
+      // Keyboard: arrow keys, Page Up/Down, Home, End (ignored while typing)
+      document.addEventListener('keydown', function (e) {
+        var a = document.activeElement;
+        if (a && (a.isContentEditable || /INPUT|TEXTAREA/.test(a.tagName))) return;
+
+        if      (e.key === 'ArrowRight' || e.key === 'PageDown') go(current + 1);
+        else if (e.key === 'ArrowLeft'  || e.key === 'PageUp')   go(current - 1);
+        else if (e.key === 'Home')                               go(0);
+        else if (e.key === 'End')                                go(slides.length - 1);
+      });
+
+      // Touch screens: swipe left or right
+      var touchStartX = null;
+
+      stage.addEventListener('touchstart', function (e) {
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', function (e) {
+        if (touchStartX == null || editing) return;
+        var distance = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(distance) > 70) go(current + (distance < 0 ? 1 : -1));
+        touchStartX = null;
+      });
+
+
+      /* ---------- 3. SUB-THEME LIST (theme slides) ----------
+         Each sub-theme is a ".panel" on the right. The list on the left is built
+         from the panel titles, so it is not saved in the HTML; it is rebuilt on load. */
+
+      // Rebuild the list of sub-themes on one slide
+      function buildTabs(slide) {
+        var list   = slide.querySelector('.tabs');
+        var panels = $$('.panel', slide);
+        if (!list || !panels.length) return;
+
+        // Which panel is showing? Default to the first.
+        var showing = 0;
+        panels.forEach(function (panel, i) {
+          if (panel.classList.contains('on') && showing === 0) showing = i;
+        });
+        panels.forEach(function (panel, i) {
+          panel.classList.toggle('on', i === showing);
+        });
+
+        list.innerHTML = '';
+
+        panels.forEach(function (panel, i) {
+          var tab = document.createElement('div');
+          tab.className = 'tab' + (i === showing ? ' on' : '');
+          tab.tabIndex = 0;
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-selected', i === showing);
+          tab.textContent = (panel.querySelector('.ptitle').textContent || '').trim() || 'Untitled';
+
+          tab.onclick = function () { selectPanel(slide, i); };
+
+          // Keyboard: Enter or Space opens it, Up and Down arrows move through the list
+          tab.onkeydown = function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectPanel(slide, i);
+            } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              var next = i + (e.key === 'ArrowDown' ? 1 : -1);
+              if (next >= 0 && next < panels.length) {
+                selectPanel(slide, next);
+                list.children[next].focus();
+              }
+            }
+          };
+
+          list.appendChild(tab);
+        });
+      }
+
+      // Show panel number i on a slide and highlight its tab
+      function selectPanel(slide, i) {
+        $$('.panel', slide).forEach(function (panel, k) {
+          panel.classList.toggle('on', k === i);
+        });
+        $$('.tab', slide).forEach(function (tab, k) {
+          tab.classList.toggle('on', k === i);
+          tab.setAttribute('aria-selected', k === i);
+        });
+      }
+
+      // Reset a copied panel so a new sub-theme starts blank
+      function blankPanel(panel) {
+        panel.querySelector('.ptitle').textContent = 'Sub-theme name';
+        panel.querySelector('.pbody').textContent  = BODY_PROMPT;
+
+        var quotes = $$('.quote', panel);
+        quotes.slice(1).forEach(function (quote) { quote.remove(); });   // keep one quote
+        if (quotes[0]) quotes[0].querySelector('q').textContent = QUOTE_PROMPT;
+      }
+
+
+      /* ---------- 4. CLICKS (links, add, remove) ---------- */
+
+      document.addEventListener('click', function (e) {
+
+        // "Continue" button on the title slide
+        var goButton = e.target.closest('[data-go]');
+        if (goButton) { go(+goButton.dataset.go); return; }
+
+        // "See theme" links on the Big Findings slide
+        var goLink = e.target.closest('[data-go-id]');
+        if (goLink) {
+          e.preventDefault();
+          var i = slideIndex(goLink.dataset.goId);
+          if (i >= 0) go(i);
+          return;
+        }
+
+        // Everything below only works in Edit mode
+        if (!editing) return;
+
+        var removeButton = e.target.closest('[data-rm]');
+        if (removeButton) { removeItem(removeButton); return; }
+
+        var addSubTheme = e.target.closest('[data-add-sub]');
+        if (addSubTheme) { addPanel(addSubTheme); return; }
+
+        var addButton = e.target.closest('[data-add]');
+        if (addButton) { addItem(addButton); }
+      });
+
+      // Remove a quote, sub-theme, chip or step. The last one left is cleared instead.
+      function removeItem(button) {
+        var item  = button.closest('.item');
+        var list  = item.parentNode;
+        var slide = item.closest('.slide');
+
+        if (list.querySelectorAll(':scope > .item').length > 1) {
+          item.remove();
+        } else {
+          $$('[data-e]', item).forEach(function (n) { n.textContent = ''; });
+        }
+
+        markChanged();
+        if (slide) buildTabs(slide);
+      }
+
+      // "+ Add a sub-theme": copy the last panel and blank it
+      function addPanel(button) {
+        var slide  = button.closest('.slide');
+        var holder = slide.querySelector('.panels');
+        var panels = $$('.panel', slide);
+        var copy   = panels[panels.length - 1].cloneNode(true);
+
+        blankPanel(copy);
+        holder.appendChild(copy);
+        setEditable(copy, true);
+
+        buildTabs(slide);
+        selectPanel(slide, panels.length);      // open the new one
+        markChanged();
+
+        copy.querySelector('.ptitle').focus();
+      }
+
+      // "+ Add a quote / group / step": copy the last item in the nearest list
+      function addItem(button) {
+        var wrapper = button.parentNode;
+        var list    = wrapper.querySelector('[data-list]') ||
+                      wrapper.parentNode.querySelector('[data-list]');
+        var items   = list.querySelectorAll(':scope > .item');
+        var copy    = items[items.length - 1].cloneNode(true);
+
+        var quoteText = copy.querySelector('q');
+        if (quoteText) quoteText.textContent = QUOTE_PROMPT;
+
+        var intro = copy.querySelector('.tk-intro');
+        if (intro) intro.textContent = INTRO_PROMPT;
+
+        list.appendChild(copy);
+        setEditable(copy, true);
+        markChanged();
+
+        var first = copy.querySelector('[data-e]');
+        if (first) first.focus();
+      }
+
+
+      /* ---------- 4b. ADD AND REMOVE WHOLE THEMES ----------
+         "+ Add a theme" copies a blank theme from the <template> tags near the bottom
+         of the page, adds a matching card on the Big Findings slide, and opens it. */
+
+      // Add a theme. kind is 'theme' (sub-themes) or 'list' (quote list).
+      function addTheme(kind) {
+        var tpl    = $(kind === 'list' ? '#tpl-list' : '#tpl-theme');
+        var slide  = tpl.content.firstElementChild.cloneNode(true);
+        var themes = $$('.slide.theme');
+        var last   = themes[themes.length - 1];
+
+        // Pick an unused id: t5, t6, ...
+        var n = 1;
+        themes.forEach(function (t) { n = Math.max(n, parseInt(t.id.slice(1), 10) || 0); });
+        slide.id = 't' + (n + 1);
+
+        // Same organization name as the other themes
+        var brand = $('.brand', slide), lastBrand = last && $('.brand', last);
+        if (brand && lastBrand) brand.textContent = lastBrand.textContent;
+
+        last.parentNode.insertBefore(slide, last.nextSibling);
+        slides = $$('.slide');
+        setEditable(slide, true);
+
+        // Matching card on the Big Findings slide
+        var cards = $('#findings .finds');
+        if (cards) {
+          var card = document.createElement('div');
+          card.className = 'find';
+          card.innerHTML =
+            '<span class="n"></span>' +
+            '<h3 data-e="line">New theme finding</h3>' +
+            '<p data-e="text">Summarize this theme in one or two sentences.</p>' +
+            '<a href="#' + slide.id + '" data-go-id="' + slide.id + '"></a>';
+          cards.appendChild(card);
+          setEditable(card, true);
+        }
+
+        renumber();
+        buildPills();
+        slides.forEach(buildTabs);
+        go(slideIndex(slide.id));
+        markChanged();
+
+        var title = $('.title [data-e]', slide);
+        if (title) { title.focus(); document.execCommand('selectAll'); }
+      }
+
+      // Remove the theme on screen (and its Big Findings card)
+      function removeTheme() {
+        var slide = slides[current];
+        if (!slide || !slide.classList.contains('theme')) return;
+
+        if ($$('.slide.theme').length < 2) {
+          alert('The deck needs at least one theme.');
+          return;
+        }
+        if (!confirm('Remove this whole theme and its Big Findings card?')) return;
+
+        var link = $('[data-go-id="' + slide.id + '"]');
+        if (link) link.closest('.find').remove();
+        slide.remove();
+
+        slides = $$('.slide');
+        renumber();
+        buildPills();
+        go(Math.min(current, slides.length - 1));
+        markChanged();
+      }
+
+      // Keep each card's "See theme 1 →" link in order. The big numbers are drawn by CSS.
+      // Only links that still have the standard wording are touched, so custom wording stays.
+      function renumber() {
+        $$('#findings .find a').forEach(function (link) {
+          var text = link.textContent.trim();
+          if (text && !/^See theme \d+ →$/.test(text)) return;
+          var target = $('#' + link.dataset.goId);
+          if (target) link.textContent = 'See theme ' + themeNumber(target) + ' →';
+        });
+      }
+
+
+      /* ---------- 5. EDITING ---------- */
+
+      // Turn typing on or off for every element marked data-e
+      function setEditable(root, on) {
+        $$('[data-e]', root).forEach(function (el) {
+          if (on) el.setAttribute('contenteditable', 'true');
+          else    el.removeAttribute('contenteditable');
+        });
+      }
+
+      function setEdit(on) {
+        editing = on;
+        body.classList.toggle('editing', on);
+        setEditable(document, on);
+        $('#edbtn').textContent = on ? 'Editing' : 'Edit';
+      }
+
+      // Remember there are unsaved changes, then refresh pills and the sub-theme list
+      function markChanged() {
+        dirty = true;
+        clearTimeout(markChanged.timer);
+        markChanged.timer = setTimeout(function () {
+          buildPills();
+          slides.forEach(buildTabs);
+        }, 300);
+      }
+
+      document.addEventListener('input', function (e) {
+        if (e.target.closest && e.target.closest('[data-e]')) markChanged();
+      });
+
+      // One-line fields (data-e="line") do not accept the Enter key
+      document.addEventListener('keydown', function (e) {
+        var field = e.target.closest && e.target.closest('[data-e="line"]');
+        if (field && e.key === 'Enter') e.preventDefault();
+      });
+
+      // Pasting always inserts plain text, so no outside formatting comes along
+      document.addEventListener('paste', function (e) {
+        var field = e.target.closest && e.target.closest('[data-e]');
+        if (!field) return;
+
+        e.preventDefault();
+        var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+        if (field.dataset.e === 'line') text = text.replace(/\s*\n\s*/g, ' ');
+        document.execCommand('insertText', false, text);
+      });
+
+      // Warn before leaving the page with unsaved changes
+      window.addEventListener('beforeunload', function (e) {
+        if (dirty && !FINAL) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+
+      /* ---------- 6. SAVING ----------
+         Saves a copy of this page, with your changes, as a new .html file.
+         "Final" removes the Edit button so people you share it with can only view it. */
+
+      function saveCopy(final) {
+        var wasEditing = editing;
+        setEdit(false);
+
+        // File name comes from the title on the first slide
+        var titleField = $('.cover h1 [data-e]');
+        var name = ((titleField && titleField.textContent) || 'focus-group-findings')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'deck';
+
+        if (final) body.setAttribute('data-final', '1');
+        else       body.removeAttribute('data-final');
+
+        var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+
+        // Put this page back the way it was
+        body.removeAttribute('data-final');
+        if (FINAL) body.setAttribute('data-final', '1');
+        if (wasEditing) setEdit(true);
+
+        // Download the copy
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+        link.download = name + (final ? '-final' : '-draft') + '.html';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        dirty = false;
+      }
+
+      if (!FINAL) {
+        $('#edbtn').onclick   = function () { setEdit(!editing); };
+        $('#done').onclick    = function () { setEdit(false); };
+        $('#sdraft').onclick  = function () { saveCopy(false); };
+        $('#sfinal').onclick  = function () { saveCopy(true); };
+        $('#addtheme').onclick = function () { addTheme('theme'); };
+        $('#addlist').onclick  = function () { addTheme('list'); };
+        $('#rmtheme').onclick  = removeTheme;
+      }
+
+
+      /* ---------- 7. START ---------- */
+
+      buildPills();
+      slides.forEach(buildTabs);
+      showFromAddress();
+
+    })();
+  </script>
+
+
+  <!-- ======================================================================
+       PICTURES
+       The logo and the mountains are stored here as text so the deck stays a
+       single file. You can ignore this block. To swap a picture, replace the
+       long text after "base64," with your own picture converted to base64.
+       ====================================================================== -->
+  <style>
+    .logo      { background-image: url("../assets/Logo-WHITE.png") }
+    .mountains { background-image: url("../assets/mountains.svg") }
+  </style>
+
+
+
+</body></html>
