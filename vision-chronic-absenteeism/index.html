@@ -1,0 +1,2251 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Focus Group Findings</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+
+  <style>
+    /* ==========================================================================
+       FOCUS GROUP DECK : STYLES
+       Sections:  1 Colors and fonts   2 Base   3 Layout   4 Shared pieces
+                  5 Title slide   6 Methods slide   7 Big findings slide
+                  8 Theme slides   9 Bottom navigation   10 Editor
+       ========================================================================== */
+
+
+    /* ---------- 1. COLORS AND FONTS (change the look of the whole deck here) ---------- */
+
+    :root {
+      --bg:    #0f3f73;                 /* slide background */
+      --panel: #18589c;                 /* cards and panels */
+      --line:  rgba(255, 255, 255, .16);
+      --fg:    #f4f7fb;                 /* main text */
+      --muted: #b9cce2;                 /* softer text */
+      --sand:  #e9b576;                 /* main accent */
+      --coral: #ee8d66;                 /* second accent */
+      --sky:   #8fb9e6;                 /* third accent */
+      --ink:   #0b2f57;                 /* dark text on light buttons */
+
+      --font-display: 'Poppins', system-ui, sans-serif;   /* headings */
+      --font-body:    'Inter', system-ui, sans-serif;     /* paragraphs */
+
+      color-scheme: dark;
+    }
+
+
+    /* ---------- 2. BASE ---------- */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--font-display);
+      margin: 0;
+      text-wrap: balance;
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sand);
+      outline-offset: 2px;
+    }
+
+
+    /* ---------- 3. LAYOUT (slides, page width, columns) ---------- */
+
+    #app {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* One slide is shown at a time. The one with class "on" is visible. */
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: none;
+      padding: clamp(20px, 4vh, 44px)
+               max(16px, env(safe-area-inset-left, 0px))
+               28px
+               max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    .slide.on {
+      display: block;
+      animation: fade-in .35s ease both;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide.on { animation: none; }
+      * { transition: none !important; }
+    }
+
+    /* Centered column that holds a slide's content */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-inline: clamp(0px, 3vw, 40px);
+    }
+
+    /* Generic two-column grid (used on Methods) */
+    .grid {
+      display: grid;
+      gap: clamp(18px, 3vw, 40px);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+    }
+
+
+    /* ---------- 4. SHARED PIECES ---------- */
+
+    /* Top bar of a slide (organization name) */
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: .14em;
+      font-size: 30px;
+      color: var(--sand);
+    }
+
+    /* Slide title */
+    h2.title {
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 700;
+    }
+
+    h2.title em {
+      font-style: normal;
+      color: var(--sand);
+    }
+
+    /* Intro paragraph */
+    .lede {
+      color: var(--muted);
+      max-width: 64ch;
+      font-size: 15.5px;
+    }
+
+    /* Small uppercase label above a block */
+    .cap {
+      font: 600 14px var(--font-display);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Big sentence with a sand bar on its left */
+    .callout {
+      border-left: 3px solid var(--sand);
+      padding: 2px 0 2px 14px;
+      font-size: 16px;
+    }
+
+    .statement {
+      font: 600 clamp(20px, 2.6vw, 28px)/1.25 var(--font-display);
+    }
+
+    .statement em {
+      font-style: normal;
+      color: var(--sand);
+    }
+
+    /* Rounded pill-shaped button */
+    .btn {
+      background: var(--sand);
+      color: var(--ink);
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 600;
+      font-family: var(--font-display);
+      width: max-content;
+    }
+
+
+    /* ---------- 5. TITLE SLIDE ---------- */
+
+    .cover .wrap {
+      justify-content: center;
+      gap: 26px;
+      position: relative;
+      padding-bottom: clamp(40px, 8vw, 140px);     /* keeps content clear of the mountains */
+    }
+
+    /* Title and button on the left, hero quote on the right */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: clamp(24px, 5vw, 72px);
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .cover-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .cover-main {
+      display: grid;
+      gap: 26px;
+      justify-items: start;
+    }
+
+    .cover h1 {
+      font-size: clamp(34px, 6vw, 68px);
+      font-weight: 700;
+      max-width: 13ch;
+    }
+
+    .cover h1 .sub {
+      display: block;
+      color: var(--sand);
+      font-size: .62em;
+      margin-top: 10px;
+      max-width: 20ch;
+    }
+
+    .meta {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta b {
+      display: block;
+      color: var(--fg);
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    /* Hero quote: one participant line, set large. Edit it in Edit mode. */
+    .hero-quote {
+      margin: 0;
+      position: relative;
+      padding-top: 58px;
+    }
+
+    .hero-quote::before {
+      content: "\201C";                  /* big opening quotation mark */
+      position: absolute;
+      top: -8px;
+      left: -4px;
+      font: 700 100px/1 var(--font-display);
+      color: var(--coral);
+    }
+
+    .hero-quote blockquote {
+      margin: 0;
+      font: 600 clamp(22px, 2.4vw, 32px)/1.3 var(--font-display);
+    }
+
+    .hero-quote figcaption {
+      margin-top: 14px;
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+
+
+    /* ----- Decoration behind the title slide: logo, rings, mountains ----- */
+
+    /* Holder that clips anything hanging off the edges of the slide */
+    .cover-deco {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* The logo and the rings are centered on this square.
+       Change "width" to make the logo bigger or smaller; the rings grow with it. */
+    .seal {
+      position: absolute;
+      top: clamp(16px, 4vh, 44px);
+      right: clamp(16px, 4vw, 56px);
+      width: max(9vw, 72px);
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Logo: half see-through. "opacity" 1 = solid, 0 = invisible.
+       The picture itself is stored at the very end of this file. */
+    .logo {
+      position: absolute;
+      inset: 0;
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: .5;
+    }
+
+    /* Rings around the logo. Each width is a percentage of the logo's width. */
+    .ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      aspect-ratio: 1 / 1;
+      border: 1.5px solid var(--sand);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: ring-in 1.2s ease both;
+      animation-delay: calc(var(--i) * .12s);
+    }
+
+    .ring:nth-child(1) { width: 190%; opacity: .40; }
+    .ring:nth-child(2) { width: 300%; opacity: .30; border-color: var(--sky); }
+    .ring:nth-child(3) { width: 440%; opacity: .22; }
+
+    @keyframes ring-in {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+    }
+
+    /* Mountains along the bottom edge (picture stored at the end of this file) */
+    .mountains {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      aspect-ratio: 1914 / 289;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    @media (max-width: 860px) {
+      .mountains { aspect-ratio: auto; height: 90px; background-size: cover; background-position: left bottom; }
+    }
+
+
+    /* ---------- 6. METHODS SLIDE ---------- */
+
+    /* Row of number tiles */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .tile {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+    }
+
+    .tile b {
+      display: block;
+      font: 700 clamp(28px, 4vw, 42px)/1.05 var(--font-display);
+      color: var(--sand);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tile span {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* "Who took part" pills */
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 13px;
+      color: var(--fg);
+      position: relative;
+    }
+
+    /* Numbered analysis steps (numbers are added automatically) */
+    .steps {
+      display: grid;
+      gap: 10px;
+      counter-reset: step;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 12px;
+      align-items: start;
+      position: relative;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sand);
+      color: var(--ink);
+      font: 700 13px var(--font-display);
+      display: grid;
+      place-items: center;
+    }
+
+    .step h4 {
+      font-size: 14.5px;
+    }
+
+    .step p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+
+    /* ---------- 7. BIG FINDINGS SLIDE ----------
+       Sand cards break up the blue, and a huge number sits behind each card's text.
+       The numbers are counted automatically (1, 2, 3, 4), so nothing to type.   */
+
+    .finds {
+      /* Card colors. For blue cards again, use these four lines instead:
+           --card-bg: var(--panel);  --card-ink: var(--fg);
+           --card-muted: var(--muted);  --card-num: rgba(255, 255, 255, .12);   */
+      --card-bg:    var(--sand);
+      --card-ink:   var(--ink);
+      --card-muted: rgba(11, 47, 87, .78);
+      --card-num:   rgba(11, 47, 87, .16);
+
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      counter-reset: finding;
+    }
+
+    @media (max-width: 760px) {
+      .finds { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .find {
+      background: var(--card-bg);
+      color: var(--card-ink);
+      border-radius: 12px;
+      padding: 24px 26px 22px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      position: relative;
+      overflow: hidden;                 /* the big number is allowed to run off the card edge */
+      counter-increment: finding;
+      transition: transform .2s ease;
+    }
+
+    .find:hover {
+      transform: translateY(-3px);
+    }
+
+    /* The oversized number */
+    .find::after {
+      content: counter(finding);
+      position: absolute;
+      top: -18px;
+      right: 10px;
+      font: 700 clamp(110px, 13vw, 170px)/1 var(--font-display);
+      color: var(--card-num);
+      pointer-events: none;
+    }
+
+    /* Everything else sits above the number */
+    .find > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .find .n {
+      font: 700 13px var(--font-display);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .find h3 {
+      font-size: 22px;
+      max-width: 85%;
+    }
+
+    .find p {
+      font-size: 14.5px;
+      color: var(--card-muted);
+      max-width: 92%;
+    }
+
+    .find a {
+      justify-self: start;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--card-ink);
+      text-decoration: none;
+      border: 0;
+      border-bottom: 2px solid currentColor;
+      background: none;
+      padding: 0 0 1px;
+    }
+
+    .find a:hover {
+      border-bottom-width: 3px;
+    }
+
+
+    /* ---------- 8. THEME SLIDES ----------
+       Top:     title, then the big statement across the full width
+       Below:   sub-theme list on the left, selected sub-theme on the right   */
+
+    .tgrid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    }
+
+    @media (max-width: 860px) {
+      .tgrid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Left: clickable sub-theme list (built by the script from the panels) */
+    .tabs {
+      display: grid;
+      gap: 8px;
+    }
+
+    .tab {
+      cursor: pointer;
+      border: 1px solid var(--line);           /* full outline on all four sides */
+      border-radius: 10px;
+      padding: 12px 14px 12px 18px;
+      font: 600 15px/1.3 var(--font-display);
+    }
+
+    .tab:hover {
+      border-color: rgba(255, 255, 255, .35);
+    }
+
+    .tab.on {
+      background: var(--panel);
+      box-shadow: inset 4px 0 0 var(--sand);   /* sand bar drawn inside the box, so the outline stays closed */
+    }
+
+    /* On phones the list becomes a row you can swipe sideways */
+    @media (max-width: 860px) {
+      .tabs  { display: flex; overflow-x: auto; padding-bottom: 4px; }
+      .tab   { flex: none; max-width: 75%; }
+    }
+
+    /* Right: the selected sub-theme. Only the panel with class "on" shows. */
+    .panels {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      min-height: 320px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.on {
+      display: grid;
+      gap: 14px;
+      animation: fade-in .25s ease both;
+    }
+
+    .phead {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ptitle {
+      font-size: 22px;
+    }
+
+    .pbody {
+      font-size: 15px;
+    }
+
+    /* Quote cards */
+    .quotes {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quote {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px 14px 52px;
+      position: relative;
+    }
+
+    .quote::before {
+      content: "\201C";                  /* big opening quotation mark */
+      position: absolute;
+      left: 16px;
+      top: 2px;
+      font: 700 52px/1 var(--font-display);
+      color: var(--coral);
+    }
+
+    .quote q {
+      display: block;
+      quotes: none;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+
+    /* ---------- 9. BOTTOM NAVIGATION ---------- */
+
+    nav {
+      border-top: 1px solid var(--line);
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px
+               max(12px, env(safe-area-inset-left, 0px))
+               calc(8px + env(safe-area-inset-bottom, 0px))
+               max(12px, env(safe-area-inset-right, 0px));
+    }
+
+    nav .ar {
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      flex: none;
+    }
+
+    nav .ar:hover:not(:disabled) {
+      border-color: var(--sand);
+      color: var(--sand);
+    }
+
+    nav .ar:disabled {
+      opacity: .3;
+      cursor: default;
+    }
+
+    .pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      padding: 2px;
+    }
+
+    .pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      flex: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: .04em;
+      padding: 4px 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill:hover {
+      color: var(--fg);
+    }
+
+    .pill[aria-current=true] {
+      background: var(--sand);
+      border-color: var(--sand);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+
+    /* ---------- THEME THAT IS A LIST OF TAKEAWAYS ---------- */
+
+    /* One row per participant: who and what they said on the left, their quote on the right */
+    .takeaways {
+      display: block;
+    }
+
+    .takeaway {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(200px, 30%) 1fr;
+      column-gap: clamp(18px, 3vw, 40px);
+      align-items: center;               /* intro is centered up and down next to the quote */
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .takeaway:first-child {
+      border-top: 0;
+    }
+
+    /* Left side: the one or two sentences above each quote */
+    .tk-intro {
+      margin: 0;
+      padding-left: 14px;
+      border-left: 4px solid var(--sand);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .tk-intro {
+      text-align: left;
+    }
+
+    /* The quote is the main point of each row, so it is a light card with dark text */
+    .takeaway .quote {
+      background: var(--fg);
+      border: 0;
+      border-left: 6px solid var(--coral);
+      color: var(--ink);
+      padding: 20px 24px 18px 60px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+    }
+
+    .takeaway .quote::before {
+      left: 18px;
+      top: 6px;
+      font-size: 60px;
+    }
+
+    .takeaway .quote q {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Narrow screens: stack the intro above the quote */
+    @media (max-width: 860px) {
+      .takeaway {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+    }
+
+
+    /* ---------- 10. EDITOR (only visible while editing) ---------- */
+
+    /* Anything with class "ed" is hidden until Edit is switched on */
+    .ed {
+      display: none;
+    }
+
+    body.editing .ed {
+      display: inline-flex;
+    }
+
+    /* The "final" version removes every editing control */
+    body[data-final] .ui {
+      display: none !important;
+    }
+
+    #edbtn {
+      flex: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    #edbtn:hover,
+    body.editing #edbtn {
+      border-color: var(--sand);
+      color: var(--sand);
+    }
+
+    /* Sand bar across the top with Save buttons */
+    #bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--sand);
+      color: var(--ink);
+      padding: 8px max(16px, env(safe-area-inset-left, 0px));
+      font-size: 13px;
+    }
+
+    body.editing #bar {
+      display: flex;
+    }
+
+    #bar b {
+      font-family: var(--font-display);
+    }
+
+    #bar button {
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    #bar button.alt {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    #bar span.sp {
+      flex: 1;
+    }
+
+    /* Dashed outline around text you can click and change */
+    body.editing [contenteditable=true] {
+      outline: 1px dashed rgba(233, 181, 118, .55);
+      outline-offset: 3px;
+      border-radius: 2px;
+      cursor: text;
+    }
+
+    body.editing [contenteditable=true]:focus {
+      outline: 2px solid var(--sand);
+      background: rgba(255, 255, 255, .06);
+    }
+
+    /* On the sand cards, the dashed edit outline is dark so it can be seen */
+    body.editing .find [contenteditable=true] {
+      outline-color: rgba(11, 47, 87, .5);
+    }
+
+    body.editing .find [contenteditable=true]:focus {
+      outline-color: var(--ink);
+      background: rgba(11, 47, 87, .08);
+    }
+
+    /* Round red "x" that removes an item */
+    .x {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--coral);
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .chip .x {
+      top: -8px;
+      right: -6px;
+    }
+
+    /* Dashed "+ Add ..." button */
+    .addb {
+      background: none;
+      border: 1px dashed var(--sand);
+      color: var(--sand);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      width: max-content;
+      align-items: center;
+    }
+
+    /* "Remove this sub-theme" button */
+    .rmp {
+      background: none;
+      border: 1px solid var(--coral);
+      color: var(--coral);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      margin-left: auto;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body class="">
+  <div id="app">
+
+    <!-- Sand bar with Save buttons (only visible while editing) -->
+    <div id="bar" class="ui" role="region" aria-label="Editor">
+      <b>Editing</b>
+      <span>Click any text to change it. Use + and × to add or remove items.</span>
+      <button id="addtheme" type="button" class="alt">+ Add a theme (sub-themes)</button>
+      <button id="addlist" type="button" class="alt">+ Add a theme (quote list)</button>
+      <button id="rmtheme" type="button" class="alt" hidden="">Remove this theme</button>
+      <span class="sp"></span>
+      <button id="sdraft" type="button" class="alt">Save draft</button>
+      <button id="sfinal" type="button">Save final to share</button>
+      <button id="done" type="button" class="alt">Done editing</button>
+    </div>
+
+
+    <!-- ================================ SLIDES ================================ -->
+    <div id="stage">
+
+      <!-- ============================== SLIDE 1: TITLE ============================== -->
+      <section class="slide cover on" id="title" data-nav="Title" data-num="">
+
+        <!-- Decoration behind everything: rings around the logo (top right) and mountains (bottom).
+             The logo and mountain pictures are stored in the "PICTURES" block at the very end of this file. -->
+        <div class="cover-deco" aria-hidden="true">
+          <div class="seal">
+            <span class="ring" style="--i:1"></span>
+            <span class="ring" style="--i:2"></span>
+            <span class="ring" style="--i:3"></span>
+            <div class="logo"></div>
+          </div>
+          <div class="mountains"></div>
+        </div>
+
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line">Orange County Department of Education</span>
+          </div>
+
+          <div class="cover-grid">
+
+            <!-- Left: title, date, button -->
+            <div class="cover-main">
+              <h1>
+                <span data-e="line">Focus Group Findings</span>
+                <span class="sub"><span data-e="line">Student Attendance &amp; Engagement</span></span>
+              </h1>
+
+              <div class="meta">
+                <div>Date<b><span data-e="line">December 2026</span></b></div>
+              </div>
+
+              <button class="btn" type="button" data-go="1">Continue</button>
+            </div>
+
+            <!-- Right: hero quote (change the words, or the line below it, in Edit mode) -->
+            <figure class="hero-quote">
+              <blockquote data-e="text">If you're talking about barriers and you're talking about individual students' stories, that has to be done at the school level</blockquote>
+              <figcaption data-e="line">Focus group participant</figcaption>
+            </figure>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================= SLIDE 2: METHODS ============================= -->
+      <section class="slide" id="methods" data-nav="Methods" data-num="">
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line"></span>
+          </div>
+
+          <h2 class="title"><span data-e="line">Methods</span></h2>
+
+          <!-- Number tiles. To add one, copy a whole <div class="tile"> block. -->
+          <div class="tiles">
+              <div class="tile">
+                <b data-e="line">1</b>
+                <span data-e="line">focus group</span>
+              </div>
+              <div class="tile">
+                <b data-e="line">7</b>
+                <span data-e="line">participants</span>
+              </div>
+              <div class="tile">
+                <b data-e="line">60</b>
+                <span data-e="line">minute session</span>
+              </div>
+          </div>
+
+          <div class="grid">
+
+            <!-- Left: who took part, and how they were recruited -->
+            <div class="stack">
+              <div>
+                <div class="cap" data-e="line">Who took part</div>
+                <div class="chips list" data-list="">
+                    <span class="chip item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <span data-e="line">5 staff in Educational or Student Services</span>
+                    </span>
+                    <span class="chip item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <span data-e="line">2 staff in ACCESS</span>
+                    </span>
+                </div>
+                <button class="ed addb" type="button" data-add="">+ Add a group</button>
+              </div>
+
+              <p class="lede" data-e="text">Participants voluntarily signed up to take part in the focus group sessions when they completed a Google Form at the September General staff meeting. The Google Form asked them which, if any, focus groups they would like to participate in, largely centered around the different areas of the 5-3-1 Initiative. Based on the focus groups respondents stated they would like to participate in, they were then placed in at least one of those topic areas. After placement, participants then decided if they would still like to participate in the focus group to which they had been assigned.</p>
+            </div>
+
+            <!-- Right: how the focus groups were analyzed (numbers are automatic) -->
+            <div class="stack">
+              <div class="cap" data-e="line">How we analyzed what we heard</div>
+              <div class="steps list" data-list="">
+                  <div class="step item">
+                    <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                    <div>
+                      <h4 data-e="line">Step one</h4>
+                      <p data-e="text">Focus group protocols were created based on the feedback received from your team in Symposium #1 on areas where you were looking for feedback or support.</p>
+                    </div>
+                  </div>
+                  <div class="step item">
+                    <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                    <div>
+                      <h4 data-e="line">Step two</h4>
+                      <p data-e="text">Focus groups were conducted, recorded and transcribed.</p>
+                    </div>
+                  </div>
+                  <div class="step item">
+                    <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                    <div>
+                      <h4 data-e="line">Step three</h4>
+                      <p data-e="text">Joseph analyzed the focus group transcripts for major themes, takeaways and recommendations.</p>
+                    </div>
+                  </div>
+              </div>
+              <button class="ed addb" type="button" data-add="">+ Add a step</button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- =========================== SLIDE 3: BIG FINDINGS =========================== -->
+      <section class="slide" id="findings" data-nav="Big Findings" data-num="">
+        <div class="wrap">
+
+          <div class="head"></div>
+
+          <h2 class="title"><span data-e="line">Big Findings</span></h2>
+
+          <!-- Four finding cards. Each "See theme" link opens the matching theme slide. -->
+          <div class="finds">
+
+              <div class="find">
+                <span class="n"></span>
+                <h3 data-e="line">Absences on a Spectrum</h3>
+                <p data-e="text">Focus group participants emphasized the idea that the "why" behind absences exist on a spectrum between institutional factors outside a school's control to site-level factors schools can directly influence.&nbsp;</p>
+                <a href="#t1" data-go-id="t1">See theme 1 →</a>
+              </div>
+
+              <div class="find">
+                <span class="n"></span>
+                <h3 data-e="line">OCDE's Role in Engaging Students</h3>
+                <p data-e="text">Focus group participants discussed different ways for OCDE to assist LEAs with student engagement strategies by acting as an aggregator and an expert in regulations and laws.&nbsp;</p>
+                <a href="#t2" data-go-id="t2">See theme 2 →</a>
+              </div>
+
+              <div class="find">
+                <span class="n"></span>
+                <h3 data-e="line">Leaning on Teachers</h3>
+                <p data-e="text">Participants recognized that oftentimes professional learning and technical support exists at the district-level when in fact it is teachers or other site staff who have the best understanding of how to engage students.&nbsp;</p>
+                <a href="#t3" data-go-id="t3">See theme 3 →</a>
+              </div>
+
+              <div class="find">
+                <span class="n"></span>
+                <h3 data-e="line">Everyone's Biggest Recommendation</h3>
+                <p data-e="text">Each focus group participant gave their most important takeaway or recommendation from the discussion.</p>
+                <a href="#t4" data-go-id="t4">See theme 4 →</a>
+              </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================ SLIDE 4: THEME 1 ============================ -->
+      <section class="slide theme" id="t1" data-nav="Theme">
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line">Student Attendance &amp; Engagement</span>
+          </div>
+
+          <h2 class="title" data-nav-title=""><span data-e="line">The "Why" Behind Absences</span></h2>
+
+          <!-- The big idea for this theme, across the full width -->
+          <p class="statement callout"><span data-e="text">Chronic absenteeism is driven by a complex evolution of factors—shifting from immediate external and logistical obstacles (such as transportation, illness, or caretaking) to deeper psychological disengagement, mental health needs, feelings of boredom, and rigid school structures that lack personal relevance</span></p>
+
+          <div class="grid tgrid">
+
+            <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
+            <div>
+              <div class="cap" data-e="line">Sub-themes</div>
+              <div class="tabs" role="tablist"><div class="tab on" tabindex="0" role="tab" aria-selected="true">Absences on a Spectrum</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Student Boredom and Disconnectedness</div><div class="tab" tabindex="0" role="tab" aria-selected="false">A Lack of Systematic Data</div></div>
+              <div style="margin-top:10px">
+                <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
+              </div>
+            </div>
+
+            <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
+            <div class="panels">
+
+              <div class="panel item on">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Absences on a Spectrum</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Focus group participants emphasized that student attendance barriers exist along a dynamic continuum rather than as isolated incidents. Initially, students may miss school due to explicit, external hurdles like transportation, family caretaking obligations, or physical illnesses. However, staff noted that when these immediate logistical problems are resolved, an underlying tier of psychological and socio-emotional barriers often surfaces, including severe academic gaps, mental health struggles, and feelings that the school environment is not welcoming or psychologically safe.&nbsp;</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Coming from an ACCESS perspective... there's going to be the barriers initially of like transportation, like you know family relationships and illnesses, or you know caretakership... But if you were to reduce those barriers... then a new set of barriers actually exist that go into engagement, social, emotional... Is it welcoming? Is it psychologically safe?</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">We talked a little bit also about mental health because you know we want to say, oh, our attendance is going to improve by this percentage, but we're not really looking at the student who is dealing with mental health. That's not gonna change overnight. It's a process.</q>
+                    </div>
+                  <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">There's a lot of like socioeconomic and like big world systemic barriers to coming to school... but there's so many kids that are like in the middle that like traditional school just doesn't... fit kids into the same model.</q>
+                    </div></div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Student Boredom and Disconnectedness</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Beyond logistical obstacles, participants highlighted that chronic absenteeism is tied to structural school disengagement and a lack of meaningful connection to curriculum.&nbsp; Participants noted that traditional school environments can feel hyper-competitive, unwelcoming, or stressful, leading students to question the purpose of attending. Staff emphasized that igniting student motivation requires moving away from one-size-fits-all instruction toward tailored, flexible learning models that directly connect daily schoolwork to student desires and future pathways</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">The engagement is often not there because they don't see school as having meaning for them, and they don't see how what is being presented connects to where they want to go in life if they even know where they want to go right now. But it just doesn't feel relevant.</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">One of the things they said... over 52% of students report that they're just absolutely bored in school, and so that's kind of what's driving this initiative. Like, how can we redesign them to make them a little bit more engaging?</q>
+                    </div>
+                  <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I don't think many schools are very welcoming to students. They try to be. They do certain things, but I think in general, if you would ask a student like, 'Do you want to go to school?' Someone would be like, 'I don't know.'</q>
+                    </div><div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Schools have largely been unchanged for a while... And it's seven periods, and you have to go. We need to create a almost... tailor-made program for each where it addresses family issues, the kids' desires, the kids' future... when we finally do light fires, it's probably because they felt like, hey, this is for me...</q>
+                    </div></div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              
+
+              
+
+            <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">A Lack of Systematic Data</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Staff identified a systemic gap in how schools collect and monitor student data, noting that current systems often fail to detect early warning signs before a student becomes chronically absent. While intensive interventions exist for acute cases, a vast "middle tier" of students quietly slip through the cracks because schools lack systematic mechanisms to track indicator data such as whether a student is connected to a campus club, has reliable transportation, or faces hidden family stressors. Participants likened ideal student support to a medical diagnostic framework that regularly assesses individual health and social indicators. Without proactive, routine screening protocols to capture the unique circumstances of every child, school teams remain in a reactive posture rather than preventing attendance drop-offs before they occur</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Is there kind of a systemic approach to knowing and understanding?... There's so many that are in the middle that we don't have... any data that shows like, are you connected to a club? Do you have transportation?</q>
+                    </div>
+                    
+                  <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I keep thinking of like the medical world when we look at an individual person... what type of a system can we have to identify where each individual student [or] family is coming from... what would that look like to have an understanding of each individual where they're coming from on a relatively regular basis?</q>
+                    </div></div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div></div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================ SLIDE 5: THEME 2 ============================ -->
+      <section class="slide theme" id="t2" data-nav="Theme">
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line">Student Attendance &amp; Engagement</span>
+          </div>
+
+          <h2 class="title" data-nav-title=""><span data-e="line">Student Engagement Strategies</span></h2>
+
+          <!-- The big idea for this theme, across the full width -->
+          <p class="statement callout"><span data-e="text">Sustaining daily student attendance relies on creating authentic cultures of belonging and tailored learning pathways while leveraging OCDE to break down district silos, guide funding utilization, and deliver multi-disciplinary professional development</span></p>
+
+          <div class="grid tgrid">
+
+            <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
+            <div>
+              <div class="cap" data-e="line">Sub-themes</div>
+              <div class="tabs" role="tablist"><div class="tab on" tabindex="0" role="tab" aria-selected="true">Building a Culture of Belonging</div><div class="tab" tabindex="0" role="tab" aria-selected="false">OCDE Helping to Maximize Funds</div><div class="tab" tabindex="0" role="tab" aria-selected="false">OCDE Serving as a Hub</div></div>
+              <div style="margin-top:10px">
+                <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
+              </div>
+            </div>
+
+            <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
+            <div class="panels">
+
+              <div class="panel item on">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Building a Culture of Belonging</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Focus group members underscored that students consistently attend school when they feel a deep sense of psychological safety, personal connection, and belonging. However, students rarely join clubs or extracurricular programs unprompted; they require explicit, personal invitations from trusted peers or caring adults to step into those spaces. Participants emphasized the necessity of systematically capturing student and family voice across all educational tiers to ensure programs reflect what students actually need rather than what adults assume they need.</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">It's really about how do we make sure that every kid feels like they have a space in the school and feels like they can be included and connected... kids don't know unless somebody invites them into that space, and a lot of times a lot of kids kind of get lost in the radar</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">At all the different levels there is like that family and student voice that's providing kind of some feedback along these things and checking in with them... because at the end of the day... they have to tell us.</q>
+                    </div>
+                  <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">When we finally do light fires, it's probably because they felt like, hey, this is for me, and they connect what they're doing today to a future project, a future career, a future getting back to district...</q>
+                    </div></div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">OCDE Helping to Maximize Funds</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">A critical role identified for OCDE is demystifying state and federal funding streams so that school districts can fearlessly deploy available grant resources toward attendance solutions. Focus group participants noted that funds such as Title I, Comprehensive Support and Improvement (CSI) grants, and Equity Multiplier funds often go unspent or underutilized due to district leaders' widespread fear of non-compliance and complex regulatory oversight. OCDE is uniquely positioned to perform the heavy legal and regulatory research, guiding districts on allowable expenditures such as funding dedicated bus routes, hiring drivers, or purchasing proven family engagement curricula. Additionally, the OCDE serves as an essential bridge, connecting local school sites with broader county-level health, workforce development (WIOA), and community organizations to address non-academic family needs.</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">We can talk about leveraging equity multiplier funds, which many districts have in abundance, to actually pay for additional bus drivers and transportation routes to get students to school for whom that's the one barrier is getting there consistently.</q>
+                    </div>
+                  <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I think our role as a county office is to make sure that those connections between our community partners and our schools is actually... that they have an understanding of kind of some of the best needs and best ways to support</q>
+                    </div><div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Educating districts on allowable use of the funds because oftentimes funds go unexpended because people just aren't sure what to use them for... We should be the ones that are doing the homework and helping them to get there... there's this big fear of compliance</q>
+                    </div></div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">OCDE Serving as a Hub</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Participants highlighted the OCDE's capacity to serve as a centralized hub that dismantles institutional silos and elevates high-impact best practices across diverse school sites. Because OCDE works across all districts, they can identify successful site-level innovations and facilitate cross-district peer learning. Furthermore, staff emphasized that OCDE-hosted professional development (such as regional Attendance Works workshops) should embed a student-engagement lens across all departments, including business services, research and evaluation, and curriculum design, ensuring that every technical assistance effort ultimately supports student connectedness and daily attendance.</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">The easy answer for me is providing professional Development. So, for example, we're bringing in Attendance Works in January and February. We're advertising it, asking districts to bring teams</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">When we're designing our PD and our resources, thinking about it with the lens of how is this going to help ensure that a student feels connected and engaged in the school system?</q>
+                    </div>
+                  <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Being county wide, you guys have the opportunity to see what's going on and what works... being the county office, I think it's a great opportunity... to share that with other districts</q>
+                    </div></div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================ SLIDE 6: THEME 3 ============================ -->
+      <section class="slide theme" id="t3" data-nav="Theme">
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line">Student Attendance &amp; Engagement</span>
+          </div>
+
+          <h2 class="title" data-nav-title=""><span data-e="line">Family Engagement Strategies</span></h2>
+
+          <!-- The big idea for this theme, across the full width -->
+          <p class="statement callout"><span data-e="text">Effective family engagement requires transforming transactional administrative touchpoints like student registration into supportive, diagnostic relationships, while cultivating peer-to-peer parent networks and empowering classroom teachers as frontline communicators</span></p>
+
+          <div class="grid tgrid">
+
+            <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
+            <div>
+              <div class="cap" data-e="line">Sub-themes</div>
+              <div class="tabs" role="tablist"><div class="tab on" tabindex="0" role="tab" aria-selected="true">Reimagining Registration</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Fostering Parent Community</div><div class="tab" tabindex="0" role="tab" aria-selected="false">Leaning on Teachers and Site Staff</div></div>
+              <div style="margin-top:10px">
+                <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
+              </div>
+            </div>
+
+            <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
+            <div class="panels">
+
+              <div class="panel item on">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Reimagining Registration</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Focus group participants imagined a complete redesign of the student registration and intake process, transforming it from a rushed, transactional hurdle into a warm, supportive relationship-building space. Participants felt that registration presents a rare "captive audience" moment when families are candid about logistical challenges such as transportation, housing instability, or medical needs. Instead of automated online portals or restrictive campus drop-off policies schools should embed proactive screening during enrollment to immediately connect families with transportation, health resources, or community services. Furthermore, because traditional evening events often fail to reach families experiencing the highest barriers, communication and engagement opportunities must be offered across flexible channels, including survey tools, morning sessions, and informal voice groups.</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">When parents come to the school to register the students, that's a really good opportunity to get some preliminary data from parents. They tend to be pretty candid about obstacles... we have this captive audience... and what does that interaction and exchange look like?</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">In a perfect world, you bring them in to register. You say, 'Are there any things that would keep your children from making it to school on a daily basis?' 'Oh, we have trouble with transportation.' 'Well, here's some bus passes.'... asking them right up front.</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">In high school, you register online through Aries... they literally tell us, 'Do not come on campus. Just drop off your high school kid and pick them up at the gate.' So... the opportunities aren't there to reach out to the school counselor, the principal, and the teachers to make those connections.</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Fostering Parent Community</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">Moving beyond one-way broadcast notifications, meaningful family engagement relies on building authentic community spaces where parents can connect, share advice, and guide decision-making. Programs like Disciplina Positiva and Padres Unidos demonstrate the power of providing venues for families to share lived experiences, build organic support networks, and encourage one another toward consistent school attendance. At the organizational level, participants recommended that OCDE model this partnership by creating formal Student and Family Advisory Boards, ensuring that authentic community perspectives continuously inform county-wide attendance strategy, resource allocation, and continuous improvement efforts.</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">Two of our greatest, most useful family engagements are Discipline y Positiva and Padre Unidos, and we provide the venue for the families... to come in in the evenings and talk amongst themselves, and they build a community together. They share the war stories... The families that are more engaged... kind of spreads like that.</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">As a county office like we should have a student and family board... where we are regularly getting feedback from our community, and like the core of our community... from our students and families to get their perspective</q>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="panel item">
+
+                <div class="phead">
+                  <h4 class="ptitle" data-e="line">Leaning on Teachers and Site Staff</h4>
+                  <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+                </div>
+
+                <p class="pbody" data-e="text">While district and county leadership set overarching attendance frameworks, participants stressed that real relational change occurs exclusively at the school site through trusted, daily interactions. Classroom teachers interact with students daily and possess immediate, intuitive knowledge about which children are struggling emotionally, socially, or academically. However, capacity-building efforts frequently target administrators rather than equipping frontline teachers and site staff with the skills, time, and frameworks needed to conduct empathetic, one-on-one check-ins with families. By recognizing teachers as the primary, trusted messengers and building their capacity to ask families directly about underlying barriers, schools can establish early-warning systems grounded in human relationships rather than compliance metrics</p>
+
+                <div class="pq">
+                  <div class="cap" data-e="line">In their words</div>
+                  <div class="quotes list" data-list="">
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">If you're talking about barriers and you're talking about individual students' stories, that has to be done at the school level. So I think that to solve those... the work has to be done at the site level</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">It makes me think of the amount of capacity building we have to do with our like classroom teachers and our school site folks... as opposed to the people who actually have the one-to-one connection</q>
+                    </div>
+                    <div class="quote item">
+                      <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                      <q data-e="text">I feel like we don't tap into the teachers enough, and I feel like those are the people that really know what's going on with the students... If you go into a classroom and you ask a teacher, 'Which of your students needs help right now?' Most of them could point out the students that need support</q>
+                    </div>
+                    
+                  </div>
+                  <div style="margin-top:12px">
+                    <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================ SLIDE 7: THEME 4 (quote list) ============================ -->
+      <section class="slide theme" id="t4" data-nav="Theme">
+        <div class="wrap">
+
+          <div class="head">
+            <span class="brand" data-e="line">Student Attendance &amp; Engagement</span>
+          </div>
+
+          <h2 class="title" data-nav-title=""><span data-e="line">Everyone's Biggest Recommendation</span></h2>
+
+          <!-- The big idea for this theme, across the full width -->
+          <p class="statement callout"><span data-e="text">Each focus group participant gave their most important takeaway or recommendation from the discussion.</span></p>
+
+          <!-- One block per item: a short sentence of context, then the quote -->
+          <div class="takeaways list" data-list="">
+
+              <div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participant #1 emphasized that an individualized approach to student engagement and absence prevention is key</p>
+                <div class="quote">
+                  <q data-e="text">I think the thing that I keep going back to is trying to find a way to understand...it just makes me wonder what type of a you know system can we have to identify where each you know either individual student individual family is coming from what would that look like what type of system can be used to you know to gather information on a regular basis on if they're lacking transportation. If they have any mental health challenges, if they have family issues, it just really makes me wonder...what would it look like to have an understanding of each individual where they're coming from on a relatively regular basis?</q>
+                </div>
+              </div>
+
+              <div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participant #2 emphasized that we can lean on OCDE IT to create customized systems and tools</p>
+                <div class="quote">
+                  <q data-e="text">I would say...our IT team is incredible...I think if we can dream it, they can build it. And so, I'm I'm envisioning something maybe even that our IT team could create for the county and and be able for like families or whomever to collect whatever type of data or whatever...But I'm just feeling like anything that we feel like could be used, and that could be a service we provide to the districts, right? Like that's something that we could gift them or whatever. This is something that we'll collect to really identify individual needs, and we can figure all that other stuff out.</q>
+                </div>
+              </div>
+
+              <div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participant #3 focused on empowering teachers and leveraging their position and knowledge</p>
+                <div class="quote">
+                  <q data-e="text">I have something kind of that keeps bubbling up in the back of my head that you talked about a long time ago. I feel like we don't tap into the teachers enough, and I feel like those are the people that really know what's going on with the students...So, in terms of engaging, I feel like to get more engagement in the community, we need to also engage the teachers as a part of that, because they can also, I believe they can engage families and bring families in.</q>
+                </div>
+              </div>
+
+          <div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participant #4 emphasized that OCDE should be providing personalized support to each of our districts and ensuring that support helps them to navigate regulatory questions</p>
+                <div class="quote">
+                  <q data-e="text">I think it's really important that as a county office, we educate ourselves on the context of each of our districts because in order to serve them the best, we have to understand what their needs are, and then matching those needs to the resources that we are aware of that they may not be, and then helping them understand whatever regulations might surround those resources.</q>
+                </div>
+              </div><div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participant #5 focused on personalizing education to individual students to ensure they receive an engaging, personalized learning experience</p>
+                <div class="quote">
+                  <q data-e="text">We need to create a almost tailor-made program for each where it addresses family issues, the kids' desires, the kids' future, and not just you all get seven periods. Why? Because we all get seven periods. We did it last week. We do it next year, right? So truly, come up with a tailored program. And the cool thing in [SCHOOL] is we get to do that a little bit. And when we finally do light fires, it's probably because they felt like, hey, this is for me, and they connect what they're doing today to a future project, a future career, a future getting back to district, if that's their goal.&nbsp;</q>
+                </div>
+              </div><div class="takeaway item">
+                <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                <p class="tk-intro" data-e="text">Participant #6 mentioned the idea that school is very competitive and the competitive nature of school can make it difficult for students to engage with it</p>
+                <div class="quote">
+                  <q data-e="text">I think one of the things that we may not have mentioned was the reasons why students do come to school. A lot of it has changed over time. For example, in my day, if you wanted to play softball, you just you were on the team. Now you have 100 kids, you know, competing for 10 spots, and so this school has become a lot more of competition. My kid is stressed out about being top top 10, whatever that means. I mean, I know what it means, but I'm like, who cares? Like, but it's all competitive now, and it's so scary that the kids don't want to go to school because they're competing for the best seat, the the you know the top spot in high school.</q>
+                </div>
+              </div></div>
+
+          <div>
+            <button class="ed addb" type="button" data-add="">+ Add a takeaway</button>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- Bottom bar: back arrow, slide pills, forward arrow, Edit button -->
+    <nav aria-label="Slides">
+      <button class="ar" id="prev" type="button" aria-label="Previous slide" disabled="">←</button>
+      <div class="pills" id="pills"><button class="pill" type="button" aria-current="true">Title</button><button class="pill" type="button">Methods</button><button class="pill" type="button">Big Findings</button><button class="pill" type="button">1 · The "Why" Behind Abse…</button><button class="pill" type="button">2 · Student Engagement St…</button><button class="pill" type="button">3 · Family Engagement Str…</button><button class="pill" type="button">4 · Everyone's Biggest Re…</button></div>
+      <button class="ar" id="next" type="button" aria-label="Next slide">→</button>
+      <button id="edbtn" class="ui" type="button">Edit</button>
+    </nav>
+
+  </div>
+
+
+  <!-- Blank themes copied by the "+ Add a theme" buttons. Not shown on screen. -->
+  <template id="tpl-theme">
+    <section class="slide theme" id="" data-nav="Theme">
+      <div class="wrap">
+
+        <div class="head">
+          <span class="brand" data-e="line">Advancing Innovation</span>
+        </div>
+
+        <h2 class="title" data-nav-title=""><span data-e="line">New theme: write its name</span></h2>
+
+        <!-- The big idea for this theme, across the full width -->
+        <p class="statement callout"><span data-e="text">State this theme’s finding in one sentence. Lead with what participants said.</span></p>
+
+        <div class="grid tgrid">
+
+          <!-- Left: list of sub-themes (filled in by the script from the panels at right) -->
+          <div>
+            <div class="cap" data-e="line">Sub-themes</div>
+            <div class="tabs" role="tablist"></div>
+            <div style="margin-top:10px">
+              <button class="ed addb" type="button" data-add-sub="">+ Add a sub-theme</button>
+            </div>
+          </div>
+
+          <!-- Right: one panel per sub-theme. Only the panel with class "on" shows. -->
+          <div class="panels">
+
+            <div class="panel item on">
+
+              <div class="phead">
+                <h4 class="ptitle" data-e="line">Sub-theme name</h4>
+                <button class="ed rmp" type="button" data-rm="">Remove this sub-theme</button>
+              </div>
+
+              <p class="pbody" data-e="text">Describe what participants said about this sub-theme. Keep it to one or two sentences.</p>
+
+              <div class="pq">
+                <div class="cap" data-e="line">In their words</div>
+                <div class="quotes list" data-list="">
+                  <div class="quote item">
+                    <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+                    <q data-e="text">Paste a participant quote here. Use their words, trimmed only for length.</q>
+                  </div>
+                </div>
+                <div style="margin-top:12px">
+                  <button class="ed addb" type="button" data-add="">+ Add a quote</button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-list">
+    <section class="slide theme" id="" data-nav="Theme">
+      <div class="wrap">
+
+        <div class="head">
+          <span class="brand" data-e="line">Advancing Innovation</span>
+        </div>
+
+        <h2 class="title" data-nav-title=""><span data-e="line">New theme: write its name</span></h2>
+
+        <!-- The big idea for this theme, across the full width -->
+        <p class="statement callout"><span data-e="text">State this theme’s finding in one sentence. Lead with what participants said.</span></p>
+
+        <!-- One block per item: a short sentence of context, then the quote -->
+        <div class="takeaways list" data-list="">
+
+            <div class="takeaway item">
+              <button class="ed x" type="button" data-rm="" aria-label="Remove">×</button>
+              <p class="tk-intro" data-e="text">Write one or two sentences that introduce this participant’s takeaway.</p>
+              <div class="quote">
+                <q data-e="text">Paste a participant quote here. Use their words, trimmed only for length.</q>
+              </div>
+            </div>
+
+        </div>
+
+        <div>
+          <button class="ed addb" type="button" data-add="">+ Add a takeaway</button>
+        </div>
+
+      </div>
+    </section>
+  </template>
+
+
+  <script>
+    /* ==========================================================================
+       FOCUS GROUP DECK : SCRIPT
+       Sections:  1 Setup   2 Bottom navigation   3 Sub-theme list
+                  4 Clicks   5 Editing   6 Saving   7 Start
+       ========================================================================== */
+
+    (function () {
+
+
+      /* ---------- 1. SETUP ---------- */
+
+      var body    = document.body;
+      var FINAL   = body.hasAttribute('data-final');   // true in the "Save final" version
+      var editing = false;                             // is Edit switched on?
+      var dirty   = false;                             // are there unsaved changes?
+      var current = 0;                                 // index of the slide on screen
+
+      var QUOTE_PROMPT = 'Paste a participant quote here. Use their words, trimmed only for length.';
+      var INTRO_PROMPT = 'Write one or two sentences that introduce this participant\u2019s takeaway.';
+      var BODY_PROMPT  = 'Describe what participants said about this sub-theme. Keep it to one or two sentences.';
+
+      // Short helpers for finding things on the page
+      function $(selector, root)  { return (root || document).querySelector(selector); }
+      function $$(selector, root) { return [].slice.call((root || document).querySelectorAll(selector)); }
+
+      var slides = $$('.slide');
+      var pills  = $('#pills');
+      var stage  = $('#stage');
+
+
+      /* ---------- 2. BOTTOM NAVIGATION ---------- */
+
+      // Text shown on a slide's pill at the bottom of the screen
+      function pillLabel(slide) {
+        var title = slide.querySelector('[data-nav-title]');
+
+        // Theme slides: "1 · Spread and Scale"  (a leading "Theme two:" is dropped)
+        if (title) {
+          var text  = title.textContent.trim();
+          var match = /^theme\s+\w+\s*:\s*/i.exec(text);
+          if (match) text = text.slice(match[0].length);
+          if (text.length > 22) text = text.slice(0, 21) + '…';
+          return themeNumber(slide) + ' · ' + text;
+        }
+
+        // Other slides use their data-nav text
+        return slide.dataset.nav;
+      }
+
+      // A theme's number is its position among the theme slides (so it updates when themes are added or removed)
+      function themeNumber(slide) {
+        return $$('.slide.theme').indexOf(slide) + 1;
+      }
+
+      // Rebuild every pill from scratch
+      function buildPills() {
+        pills.innerHTML = '';
+
+        slides.forEach(function (slide, i) {
+          var pill = document.createElement('button');
+          pill.className = 'pill';
+          pill.type = 'button';
+          pill.textContent = pillLabel(slide);
+          pill.onclick = function () { go(i); };
+          if (i === current) pill.setAttribute('aria-current', 'true');
+          pills.appendChild(pill);
+        });
+      }
+
+      function slideIndex(id) {
+        for (var i = 0; i < slides.length; i++) {
+          if (slides[i].id === id) return i;
+        }
+        return -1;
+      }
+
+      // Show one slide (and, if "remember" is true, put its id in the address bar)
+      function show(i, remember) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        current = i;
+
+        slides.forEach(function (slide, k) {
+          slide.classList.toggle('on', k === i);
+        });
+
+        $$('.pill').forEach(function (pill, k) {
+          if (k === i) {
+            pill.setAttribute('aria-current', 'true');
+            pill.scrollIntoView({ block: 'nearest', inline: 'center' });
+          } else {
+            pill.removeAttribute('aria-current');
+          }
+        });
+
+        var rm = $('#rmtheme');
+        if (rm) rm.hidden = !slides[i].classList.contains('theme');
+
+        $('#prev').disabled = (i === 0);
+        $('#next').disabled = (i === slides.length - 1);
+        slides[i].scrollTop = 0;
+
+        if (remember) {
+          try { history.replaceState(null, '', '#' + slides[i].id); }
+          catch (e) { try { location.hash = slides[i].id; } catch (x) {} }
+        }
+      }
+
+      function go(i) { show(i, true); }
+
+      // Open the slide named in the address bar (for example ...#t2)
+      function showFromAddress() {
+        var i = slideIndex((location.hash || '').replace('#', ''));
+        show(i < 0 ? 0 : i, false);
+      }
+
+      window.addEventListener('hashchange', showFromAddress);
+
+      $('#prev').onclick = function () { go(current - 1); };
+      $('#next').onclick = function () { go(current + 1); };
+
+      // Keyboard: arrow keys, Page Up/Down, Home, End (ignored while typing)
+      document.addEventListener('keydown', function (e) {
+        var a = document.activeElement;
+        if (a && (a.isContentEditable || /INPUT|TEXTAREA/.test(a.tagName))) return;
+
+        if      (e.key === 'ArrowRight' || e.key === 'PageDown') go(current + 1);
+        else if (e.key === 'ArrowLeft'  || e.key === 'PageUp')   go(current - 1);
+        else if (e.key === 'Home')                               go(0);
+        else if (e.key === 'End')                                go(slides.length - 1);
+      });
+
+      // Touch screens: swipe left or right
+      var touchStartX = null;
+
+      stage.addEventListener('touchstart', function (e) {
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', function (e) {
+        if (touchStartX == null || editing) return;
+        var distance = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(distance) > 70) go(current + (distance < 0 ? 1 : -1));
+        touchStartX = null;
+      });
+
+
+      /* ---------- 3. SUB-THEME LIST (theme slides) ----------
+         Each sub-theme is a ".panel" on the right. The list on the left is built
+         from the panel titles, so it is not saved in the HTML; it is rebuilt on load. */
+
+      // Rebuild the list of sub-themes on one slide
+      function buildTabs(slide) {
+        var list   = slide.querySelector('.tabs');
+        var panels = $$('.panel', slide);
+        if (!list || !panels.length) return;
+
+        // Which panel is showing? Default to the first.
+        var showing = 0;
+        panels.forEach(function (panel, i) {
+          if (panel.classList.contains('on') && showing === 0) showing = i;
+        });
+        panels.forEach(function (panel, i) {
+          panel.classList.toggle('on', i === showing);
+        });
+
+        list.innerHTML = '';
+
+        panels.forEach(function (panel, i) {
+          var tab = document.createElement('div');
+          tab.className = 'tab' + (i === showing ? ' on' : '');
+          tab.tabIndex = 0;
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-selected', i === showing);
+          tab.textContent = (panel.querySelector('.ptitle').textContent || '').trim() || 'Untitled';
+
+          tab.onclick = function () { selectPanel(slide, i); };
+
+          // Keyboard: Enter or Space opens it, Up and Down arrows move through the list
+          tab.onkeydown = function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectPanel(slide, i);
+            } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              var next = i + (e.key === 'ArrowDown' ? 1 : -1);
+              if (next >= 0 && next < panels.length) {
+                selectPanel(slide, next);
+                list.children[next].focus();
+              }
+            }
+          };
+
+          list.appendChild(tab);
+        });
+      }
+
+      // Show panel number i on a slide and highlight its tab
+      function selectPanel(slide, i) {
+        $$('.panel', slide).forEach(function (panel, k) {
+          panel.classList.toggle('on', k === i);
+        });
+        $$('.tab', slide).forEach(function (tab, k) {
+          tab.classList.toggle('on', k === i);
+          tab.setAttribute('aria-selected', k === i);
+        });
+      }
+
+      // Reset a copied panel so a new sub-theme starts blank
+      function blankPanel(panel) {
+        panel.querySelector('.ptitle').textContent = 'Sub-theme name';
+        panel.querySelector('.pbody').textContent  = BODY_PROMPT;
+
+        var quotes = $$('.quote', panel);
+        quotes.slice(1).forEach(function (quote) { quote.remove(); });   // keep one quote
+        if (quotes[0]) quotes[0].querySelector('q').textContent = QUOTE_PROMPT;
+      }
+
+
+      /* ---------- 4. CLICKS (links, add, remove) ---------- */
+
+      document.addEventListener('click', function (e) {
+
+        // "Continue" button on the title slide
+        var goButton = e.target.closest('[data-go]');
+        if (goButton) { go(+goButton.dataset.go); return; }
+
+        // "See theme" links on the Big Findings slide
+        var goLink = e.target.closest('[data-go-id]');
+        if (goLink) {
+          e.preventDefault();
+          var i = slideIndex(goLink.dataset.goId);
+          if (i >= 0) go(i);
+          return;
+        }
+
+        // Everything below only works in Edit mode
+        if (!editing) return;
+
+        var removeButton = e.target.closest('[data-rm]');
+        if (removeButton) { removeItem(removeButton); return; }
+
+        var addSubTheme = e.target.closest('[data-add-sub]');
+        if (addSubTheme) { addPanel(addSubTheme); return; }
+
+        var addButton = e.target.closest('[data-add]');
+        if (addButton) { addItem(addButton); }
+      });
+
+      // Remove a quote, sub-theme, chip or step. The last one left is cleared instead.
+      function removeItem(button) {
+        var item  = button.closest('.item');
+        var list  = item.parentNode;
+        var slide = item.closest('.slide');
+
+        if (list.querySelectorAll(':scope > .item').length > 1) {
+          item.remove();
+        } else {
+          $$('[data-e]', item).forEach(function (n) { n.textContent = ''; });
+        }
+
+        markChanged();
+        if (slide) buildTabs(slide);
+      }
+
+      // "+ Add a sub-theme": copy the last panel and blank it
+      function addPanel(button) {
+        var slide  = button.closest('.slide');
+        var holder = slide.querySelector('.panels');
+        var panels = $$('.panel', slide);
+        var copy   = panels[panels.length - 1].cloneNode(true);
+
+        blankPanel(copy);
+        holder.appendChild(copy);
+        setEditable(copy, true);
+
+        buildTabs(slide);
+        selectPanel(slide, panels.length);      // open the new one
+        markChanged();
+
+        copy.querySelector('.ptitle').focus();
+      }
+
+      // "+ Add a quote / group / step": copy the last item in the nearest list
+      function addItem(button) {
+        var wrapper = button.parentNode;
+        var list    = wrapper.querySelector('[data-list]') ||
+                      wrapper.parentNode.querySelector('[data-list]');
+        var items   = list.querySelectorAll(':scope > .item');
+        var copy    = items[items.length - 1].cloneNode(true);
+
+        var quoteText = copy.querySelector('q');
+        if (quoteText) quoteText.textContent = QUOTE_PROMPT;
+
+        var intro = copy.querySelector('.tk-intro');
+        if (intro) intro.textContent = INTRO_PROMPT;
+
+        list.appendChild(copy);
+        setEditable(copy, true);
+        markChanged();
+
+        var first = copy.querySelector('[data-e]');
+        if (first) first.focus();
+      }
+
+
+      /* ---------- 4b. ADD AND REMOVE WHOLE THEMES ----------
+         "+ Add a theme" copies a blank theme from the <template> tags near the bottom
+         of the page, adds a matching card on the Big Findings slide, and opens it. */
+
+      // Add a theme. kind is 'theme' (sub-themes) or 'list' (quote list).
+      function addTheme(kind) {
+        var tpl    = $(kind === 'list' ? '#tpl-list' : '#tpl-theme');
+        var slide  = tpl.content.firstElementChild.cloneNode(true);
+        var themes = $$('.slide.theme');
+        var last   = themes[themes.length - 1];
+
+        // Pick an unused id: t5, t6, ...
+        var n = 1;
+        themes.forEach(function (t) { n = Math.max(n, parseInt(t.id.slice(1), 10) || 0); });
+        slide.id = 't' + (n + 1);
+
+        // Same organization name as the other themes
+        var brand = $('.brand', slide), lastBrand = last && $('.brand', last);
+        if (brand && lastBrand) brand.textContent = lastBrand.textContent;
+
+        last.parentNode.insertBefore(slide, last.nextSibling);
+        slides = $$('.slide');
+        setEditable(slide, true);
+
+        // Matching card on the Big Findings slide
+        var cards = $('#findings .finds');
+        if (cards) {
+          var card = document.createElement('div');
+          card.className = 'find';
+          card.innerHTML =
+            '<span class="n"></span>' +
+            '<h3 data-e="line">New theme finding</h3>' +
+            '<p data-e="text">Summarize this theme in one or two sentences.</p>' +
+            '<a href="#' + slide.id + '" data-go-id="' + slide.id + '"></a>';
+          cards.appendChild(card);
+          setEditable(card, true);
+        }
+
+        renumber();
+        buildPills();
+        slides.forEach(buildTabs);
+        go(slideIndex(slide.id));
+        markChanged();
+
+        var title = $('.title [data-e]', slide);
+        if (title) { title.focus(); document.execCommand('selectAll'); }
+      }
+
+      // Remove the theme on screen (and its Big Findings card)
+      function removeTheme() {
+        var slide = slides[current];
+        if (!slide || !slide.classList.contains('theme')) return;
+
+        if ($$('.slide.theme').length < 2) {
+          alert('The deck needs at least one theme.');
+          return;
+        }
+        if (!confirm('Remove this whole theme and its Big Findings card?')) return;
+
+        var link = $('[data-go-id="' + slide.id + '"]');
+        if (link) link.closest('.find').remove();
+        slide.remove();
+
+        slides = $$('.slide');
+        renumber();
+        buildPills();
+        go(Math.min(current, slides.length - 1));
+        markChanged();
+      }
+
+      // Keep each card's "See theme 1 →" link in order. The big numbers are drawn by CSS.
+      // Only links that still have the standard wording are touched, so custom wording stays.
+      function renumber() {
+        $$('#findings .find a').forEach(function (link) {
+          var text = link.textContent.trim();
+          if (text && !/^See theme \d+ →$/.test(text)) return;
+          var target = $('#' + link.dataset.goId);
+          if (target) link.textContent = 'See theme ' + themeNumber(target) + ' →';
+        });
+      }
+
+
+      /* ---------- 5. EDITING ---------- */
+
+      // Turn typing on or off for every element marked data-e
+      function setEditable(root, on) {
+        $$('[data-e]', root).forEach(function (el) {
+          if (on) el.setAttribute('contenteditable', 'true');
+          else    el.removeAttribute('contenteditable');
+        });
+      }
+
+      function setEdit(on) {
+        editing = on;
+        body.classList.toggle('editing', on);
+        setEditable(document, on);
+        $('#edbtn').textContent = on ? 'Editing' : 'Edit';
+      }
+
+      // Remember there are unsaved changes, then refresh pills and the sub-theme list
+      function markChanged() {
+        dirty = true;
+        clearTimeout(markChanged.timer);
+        markChanged.timer = setTimeout(function () {
+          buildPills();
+          slides.forEach(buildTabs);
+        }, 300);
+      }
+
+      document.addEventListener('input', function (e) {
+        if (e.target.closest && e.target.closest('[data-e]')) markChanged();
+      });
+
+      // One-line fields (data-e="line") do not accept the Enter key
+      document.addEventListener('keydown', function (e) {
+        var field = e.target.closest && e.target.closest('[data-e="line"]');
+        if (field && e.key === 'Enter') e.preventDefault();
+      });
+
+      // Pasting always inserts plain text, so no outside formatting comes along
+      document.addEventListener('paste', function (e) {
+        var field = e.target.closest && e.target.closest('[data-e]');
+        if (!field) return;
+
+        e.preventDefault();
+        var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+        if (field.dataset.e === 'line') text = text.replace(/\s*\n\s*/g, ' ');
+        document.execCommand('insertText', false, text);
+      });
+
+      // Warn before leaving the page with unsaved changes
+      window.addEventListener('beforeunload', function (e) {
+        if (dirty && !FINAL) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+
+      /* ---------- 6. SAVING ----------
+         Saves a copy of this page, with your changes, as a new .html file.
+         "Final" removes the Edit button so people you share it with can only view it. */
+
+      function saveCopy(final) {
+        var wasEditing = editing;
+        setEdit(false);
+
+        // File name comes from the title on the first slide
+        var titleField = $('.cover h1 [data-e]');
+        var name = ((titleField && titleField.textContent) || 'focus-group-findings')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'deck';
+
+        if (final) body.setAttribute('data-final', '1');
+        else       body.removeAttribute('data-final');
+
+        var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+
+        // Put this page back the way it was
+        body.removeAttribute('data-final');
+        if (FINAL) body.setAttribute('data-final', '1');
+        if (wasEditing) setEdit(true);
+
+        // Download the copy
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+        link.download = name + (final ? '-final' : '-draft') + '.html';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        dirty = false;
+      }
+
+      if (!FINAL) {
+        $('#edbtn').onclick   = function () { setEdit(!editing); };
+        $('#done').onclick    = function () { setEdit(false); };
+        $('#sdraft').onclick  = function () { saveCopy(false); };
+        $('#sfinal').onclick  = function () { saveCopy(true); };
+        $('#addtheme').onclick = function () { addTheme('theme'); };
+        $('#addlist').onclick  = function () { addTheme('list'); };
+        $('#rmtheme').onclick  = removeTheme;
+      }
+
+
+      /* ---------- 7. START ---------- */
+
+      buildPills();
+      slides.forEach(buildTabs);
+      showFromAddress();
+
+    })();
+  </script>
+
+
+  <!-- ======================================================================
+       PICTURES
+       The logo and the mountains are stored here as text so the deck stays a
+       single file. You can ignore this block. To swap a picture, replace the
+       long text after "base64," with your own picture converted to base64.
+       ====================================================================== -->
+  <style>
+    .logo      { background-image: url("../assets/Logo-WHITE.png") }
+    .mountains { background-image: url("../assets/mountains.svg") }
+  </style>
+
+
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body></html>
