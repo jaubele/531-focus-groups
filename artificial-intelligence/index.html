@@ -942,7 +942,7 @@
   </style>
 </head>
 
-<body class="">
+<body class="" data-final="1">
   <div id="app">
 
     <!-- Sand bar with Save buttons (only visible while editing) -->
@@ -963,7 +963,7 @@
     <div id="stage">
 
       <!-- ============================== SLIDE 1: TITLE ============================== -->
-      <section class="slide cover" id="title" data-nav="Title" data-num="">
+      <section class="slide cover on" id="title" data-nav="Title" data-num="">
 
         <!-- Decoration behind everything: rings around the logo (top right) and mountains (bottom).
              The logo and mountain pictures are stored in the "PICTURES" block at the very end of this file. -->
@@ -1011,7 +1011,7 @@
 
 
       <!-- ============================= SLIDE 2: METHODS ============================= -->
-      <section class="slide on" id="methods" data-nav="Methods" data-num="">
+      <section class="slide" id="methods" data-nav="Methods" data-num="">
         <div class="wrap">
 
           <div class="head">
@@ -1566,8 +1566,8 @@
 
     <!-- Bottom bar: back arrow, slide pills, forward arrow, Edit button -->
     <nav aria-label="Slides">
-      <button class="ar" id="prev" type="button" aria-label="Previous slide">←</button>
-      <div class="pills" id="pills"><button class="pill" type="button">Title</button><button class="pill" type="button" aria-current="true">Methods</button><button class="pill" type="button">Big Findings</button><button class="pill" type="button">1 · AI Lack of Clarity</button><button class="pill" type="button">2 · AI Governance</button><button class="pill" type="button">3 · Professional Learning</button><button class="pill" type="button">4 · Everyone's Biggest Re…</button></div>
+      <button class="ar" id="prev" type="button" aria-label="Previous slide" disabled="">←</button>
+      <div class="pills" id="pills"><button class="pill" type="button" aria-current="true">Title</button><button class="pill" type="button">Methods</button><button class="pill" type="button">Big Findings</button><button class="pill" type="button">1 · AI Lack of Clarity</button><button class="pill" type="button">2 · AI Governance</button><button class="pill" type="button">3 · Professional Learning</button><button class="pill" type="button">4 · Everyone's Biggest Re…</button></div>
       <button class="ar" id="next" type="button" aria-label="Next slide">→</button>
       <button id="edbtn" class="ui" type="button">Edit</button>
     </nav>
